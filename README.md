@@ -26,15 +26,16 @@ the last note in this file.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The app: plan editor, checks, stages, the interior, the reference sections, ask |
-| `site-data.js` | The site: boundaries, contours, the surveyor's 126 ground levels and their triangulation, the seven kerb and gutter levels, buildings, the five protected trees and their zones, fences, drainage, the element library, the 82-plant list |
+| `index.html` | The app: plan editor, 3D view, checks, stages, reference sections, ask |
+| `site-data.js` | The site: boundaries, contours, the surveyor's 126 ground levels and their triangulation, the seven kerb and gutter levels, buildings, the five protected trees and their zones, fences, drainage, the element library, the 90-plant list |
 | `house-data.js` | The house from the architect's IFC: four storeys, 67 walls, 28 floors, 8 roofs, 28 doors and windows, the footprint and the plan outline. Generated. Edit `tools/house-extract.js` and run it |
 | `handbook.js` | The reference half: the Site, Works and Risks sections, as blocks the app renders |
 | `bloom.js` | Flowering month and flower colour per plant. Horticultural, not survey |
 | `printsheet.js` | The printable set: plan, schedules and bloom calendar, drawn in mm at a true scale |
+| `view3d.js` | Interactive 3D site view using vendored Three.js r128 |
 | `support.js` | Rendering runtime the app loads |
 | `_ds/organic-…/` | The Organic design system: tokens stylesheet and component bundle |
-| `vendor/` | React and the two typefaces, served from here rather than a CDN |
+| `vendor/` | React, Three.js r128, and the two typefaces, served locally rather than from a CDN |
 | `sw.js` | Service worker: caches the app so it opens with no signal |
 | `manifest.webmanifest`, `apple-touch-icon.png`, `icon-512.png` | Home-screen name and icon |
 | `offline/234-duffy-offline.html` | The whole app in one file. AirDrop it and it works with no network. Built by `tools/build-offline.js`, so rebuild it whenever a served file changes |

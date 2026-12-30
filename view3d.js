@@ -14,7 +14,7 @@
   ];
 
   function createController() {
-    let host = null, canvas = null, renderer = null, scene = null, camera = null;
+    let host = null, canvas = null, renderer = null, scene = null, camera = null, hintEl = null;
     let sunLight = null, ambLight = null, gHouse = null, gEnv = null, gDyn = null;
     let curPreset = 'back';
     let cam = { tgt: [10, 10, 0.5], az: -0.55, el: 0.42, dist: 21 };
@@ -84,7 +84,7 @@
     function buildHouse(app) {
       clearGrp(gHouse);
       const D = app.D, HH = window.DUFFY_HOUSE, f = F(app);
-      const matGround = new THREE.MeshLambertMaterial({ color: 0xc9d0b8, side: THREE.DoubleSide });
+      const matGround = new THREE.MeshLambertMaterial({ color: 0xbac4a6, side: THREE.DoubleSide });
       const matBrick = new THREE.MeshLambertMaterial({ color: 0xd9c7a6 });
       const matTile = new THREE.MeshLambertMaterial({ color: 0x7e4c3a });
       const matBlack = new THREE.MeshLambertMaterial({ color: 0x2b2c2e });
@@ -182,8 +182,8 @@
         boxT(nb, b[1], b[2], 609.0, b[3], b[4], b[6], f);
         hipPolys(b[1], b[2], b[3], b[4], b[6], b[5]).forEach(p => fan(nbR, p, f));
       });
-      addMesh(gEnv, nb, new THREE.MeshLambertMaterial({ color: 0xe5dfd3, transparent: true, opacity: 0.82 }), true, true);
-      addMesh(gEnv, nbR, new THREE.MeshLambertMaterial({ color: 0xbfb6a4, transparent: true, opacity: 0.82 }), true, true);
+      addMesh(gEnv, nb, new THREE.MeshLambertMaterial({ color: 0xd4cbbd, transparent: true, opacity: 0.86 }), true, true);
+      addMesh(gEnv, nbR, new THREE.MeshLambertMaterial({ color: 0xa99f8d, transparent: true, opacity: 0.86 }), true, true);
 
       // Solid side fences (FEN[1..]) and translucent rear chainmesh (FEN[0])
       const sideF = [], rearF = [];
@@ -246,14 +246,16 @@
     function buildItems(app) {
       clearGrp(gDyn);
       const items = (app.state && app.state.items) || [];
-      const years = app.state ? app.state.years : 12;
+      const years = app.state && app.state.years != null ? app.state.years : 6;
+      const selId = app.state ? app.state.sel : null;
       const f = F(app);
       const trunkMat = new THREE.MeshLambertMaterial({ color: 0x6b4f35 });
 
       items.forEach(it => {
         if (it.n === 'Stormwater line') return;
+        const isSel = it.u === selId;
         const col = new THREE.Color(it.fill || '#8fbf4f');
-        const mat = new THREE.MeshLambertMaterial({ color: col });
+        const mat = new THREE.MeshLambertMaterial({ color: col, emissive: isSel ? new THREE.Color(0x6b2e0e) : new THREE.Color(0x000000) });
         mat._own = true;
 
         if (it.t === 'plant') {
@@ -332,8 +334,8 @@
       sunLight.position.copy(V([18 + dx, 11 + dy, f + dz], f));
       sunLight.target.position.copy(V([18, 11, f], f));
       sunLight.target.updateMatrixWorld();
-      sunLight.intensity = sp.alt > 0 ? (0.45 + 0.65 * Math.min(1, sp.alt / 35)) : 0.0;
-      ambLight.intensity = sp.alt > 0 ? 0.55 : 0.25;
+      sunLight.intensity = sp.alt > 0 ? (0.42 + 0.52 * Math.min(1, sp.alt / 35)) : 0.0;
+      ambLight.intensity = sp.alt > 0 ? 0.48 : 0.24;
       scene.background = new THREE.Color(sp.alt > 12 ? 0xcad9e6 : (sp.alt > 0 ? 0xe6cdb2 : 0x1b2434));
     }
 
@@ -351,9 +353,15 @@
     function resize() {
       if (!renderer || !host) return;
       const w = host.clientWidth || 640, h = host.clientHeight || 420;
+      if (hintEl) hintEl.style.display = w < 780 ? 'none' : 'block';
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      render();
+    }
+
+    function zoom(factor) {
+      cam.dist = Math.max(4, Math.min(80, cam.dist * factor));
       render();
     }
 
@@ -369,35 +377,34 @@
         canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;cursor:grab';
         host.appendChild(canvas);
 
-        // Camera preset bar
+        // Camera preset bar matching app pill palette
         const bar = document.createElement('div');
-        bar.style.cssText = 'position:absolute;left:12px;bottom:14px;z-index:4;display:flex;flex-wrap:wrap;gap:5px';
+        bar.style.cssText = 'position:absolute;left:12px;bottom:12px;z-index:4;display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.1)';
         PRESETS.forEach(([id, label, p]) => {
           const btn = document.createElement('button');
           btn.textContent = label;
           btn.dataset.p = id;
-          btn.style.cssText = 'font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.94);color:#2e2b25;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)';
+          btn.style.cssText = 'font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:none;background:transparent;color:#474238;cursor:pointer';
           btn.onclick = () => {
             curPreset = id;
             cam = { tgt: p.tgt.slice(), az: p.az, el: p.el, dist: p.dist };
             bar.querySelectorAll('button').forEach(b => {
               const on = b.dataset.p === curPreset;
-              b.style.background = on ? '#2d6a4f' : 'rgba(255,255,255,.94)';
-              b.style.color = on ? '#fff' : '#2e2b25';
+              b.style.background = on ? '#b2622d' : 'transparent';
+              b.style.color = on ? '#fff' : '#474238';
             });
             render();
           };
           bar.appendChild(btn);
         });
         host.appendChild(bar);
-        // Highlight initial preset
         const first = bar.querySelector('[data-p="' + curPreset + '"]');
-        if (first) { first.style.background = '#2d6a4f'; first.style.color = '#fff'; }
+        if (first) { first.style.background = '#b2622d'; first.style.color = '#fff'; }
 
-        const hint = document.createElement('div');
-        hint.textContent = 'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom';
-        hint.style.cssText = 'position:absolute;right:12px;bottom:14px;z-index:4;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.88);font-size:11.5px;color:#5a564e;pointer-events:none';
-        host.appendChild(hint);
+        hintEl = document.createElement('div');
+        hintEl.textContent = 'Drag to orbit · Shift-drag to pan · Scroll to zoom';
+        hintEl.style.cssText = 'position:absolute;right:12px;bottom:14px;z-index:4;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.88);font-size:11.5px;color:#5a564e;pointer-events:none';
+        host.appendChild(hintEl);
 
         try {
           renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
@@ -411,9 +418,9 @@
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         scene = new THREE.Scene();
         camera = new THREE.PerspectiveCamera(45, 1.5, 0.2, 260);
-        ambLight = new THREE.HemisphereLight(0xf6f9ff, 0x7d7668, 0.55);
+        ambLight = new THREE.HemisphereLight(0xf6f9ff, 0x7d7668, 0.48);
         scene.add(ambLight);
-        sunLight = new THREE.DirectionalLight(0xfff7e8, 0.95);
+        sunLight = new THREE.DirectionalLight(0xfff7e8, 0.85);
         sunLight.castShadow = true;
         sunLight.shadow.mapSize.set(2048, 2048);
         sunLight.shadow.camera.left = -28;
@@ -495,7 +502,8 @@
         buildEnv(app);
         lastEnvKey = envKey;
       }
-      const itemsKey = (app.state.years || 12) + ':' + JSON.stringify((app.state.items || []).map(i => [i.u, i.x, i.y, i.w, i.h, i.rot, i.pts]));
+      const yrKey = app.state.years != null ? app.state.years : 6;
+      const itemsKey = yrKey + ':' + String(app.state.sel || '') + ':' + JSON.stringify((app.state.items || []).map(i => [i.u, i.x, i.y, i.w, i.h, i.rot, i.pts]));
       if (itemsKey !== lastItemsKey) {
         buildItems(app);
         lastItemsKey = itemsKey;
@@ -504,7 +512,7 @@
       resize();
     }
 
-    return { mount, resize };
+    return { mount, resize, zoom };
   }
 
   window.DUFFY_VIEW3D = createController();

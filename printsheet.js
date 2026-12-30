@@ -18,9 +18,6 @@ window.PRINTSHEET = (function () {
   var SCALES = [50, 75, 100, 125, 150, 200, 250, 300];
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var INK = '#2e2b25', MUT = '#6f6959', FAINT = '#b9b1a1', RULE = '#d8d0c0', PAPER = '#ffffff';
-  /* the interior drawings, which need a few inks the site sheets never wanted */
-  var COLI = {glass: '#33646b', cut: '#8c491a', roof: '#645c50',
-              floor: '#a19786', ground: '#6f6959', fin: '#8c491a'};
 
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -468,8 +465,8 @@ window.PRINTSHEET = (function () {
     return [
       ['#8c491a', 'solid', 'Structural root zone: no excavation, not even by hand'],
       ['#b2622d', 'dash', 'Tree protection zone: hand or hydro dig, arborist present'],
-      ['#33646b', 'solid', 'Corner swale: the one part of the rear boundary that can be cut'],
-      ['#b2622d', 'solid', 'Diversion bund: built up in mulch, never dug'],
+      ['#33646b', 'solid', 'Corner swale: diggable stretch at the rear corner'],
+      ['#b2622d', 'solid', 'Sandstone retaining wall / diversion line'],
       ['level', 'level', 'Existing surface level, m AHD, on a 4 m grid'],
       ['key', 'key', 'Excavation, numbered in the schedule']
     ].map(function (l) {
@@ -505,7 +502,7 @@ window.PRINTSHEET = (function () {
       + '<tr class="ps-tot"><td>' + (net >= 0 ? 'Net to cart away' : 'Net to import') + '</td><td class="ps-num">' + n1(Math.abs(net)) + ' m\u00b3</td></tr>'
       + '</tbody></table>'
       + buildTable(app)
-      + '<p class="ps-fine"><b>Dig mm</b> is depth below finished level where a document states one. Only the firepit does, at 450 mm, which is also what keeps it under the 500 mm that would force a site reclassification. Everything else is levelling of the existing surface across the item\u2019s own footprint, from the fitted surface. Anything needing a depth decided on site is left blank rather than guessed. Bulking is not allowed for: loose spoil carts at roughly 1.25 times these figures.</p>';
+      + '<p class="ps-fine"><b>Dig mm</b> is depth below finished level where stated (450 mm for the firepit). Other rows show levelling of the existing surface across each footprint. Loose spoil carts at roughly 1.25 times bank volume.</p>';
   }
 
   function buildTable(app) {
@@ -531,37 +528,37 @@ window.PRINTSHEET = (function () {
       + '<tr><td>Corner swale, position</td><td>western 4 m of the rear boundary, 0.8 to 1.2 m inside the fence</td></tr>'
       + '<tr><td>Cross-section</td><td>about 2 m wide, 250 mm deep, batters around 1 in 6</td></tr>'
       + '<tr><td>Grade</td><td>around 1 in 40, cutting deeper toward the pit</td></tr>'
-      + '<tr><td>Clearance from the gum</td><td>7.1 m, outside the 6.5 m protection zone. The only diggable stretch</td></tr>'
-      + '<tr><td>Diversion bund</td><td>built up, 100 mm of coarse woodchip maximum, hand placed, arborist supervising. No excavation, no soil</td></tr>'
-      + '<tr><td>Mulch blanket</td><td>100 mm coarse 25 mm chip across the boundary in front of the gum. Spread, not graded in</td></tr>'
+      + '<tr><td>Clearance from the gum</td><td>7.1 m, outside the 6.5 m protection zone</td></tr>'
+      + '<tr><td>Uphill retaining</td><td>sandstone block retaining wall and sumps installed behind rear addition under CO 0004</td></tr>'
+      + '<tr><td>Mulch blanket</td><td>100 mm coarse 25 mm chip across the boundary in front of the gum, spread over existing grade</td></tr>'
       + '</tbody></table>'
 
       + '<h3 class="ps-h3">Contour troughs and mounds</h3>'
       + '<table class="ps-tbl"><tbody>'
-      + '<tr><td>Direction</td><td>across the block, not down it: 1 in 19 along the fall, 1 in 132 across it</td></tr>'
+      + '<tr><td>Direction</td><td>across the block: 1 in 19 along the fall, 1 in 132 across it</td></tr>'
       + '<tr><td>Trough section</td><td>1.0 to 1.4 m wide, 250 mm invert to crest, batters about 1 in 4</td></tr>'
-      + '<tr><td>Method inside a zone</td><td>shoulders raised in coarse woodchip. The invert is not cut: no excavation, no compaction</td></tr>'
-      + '<tr><td>Method clear of a zone</td><td>may be cut instead, spoil to the mound. Only the rear pocket qualifies</td></tr>'
-      + '<tr><td>Level</td><td>set out with a water level on the day. Over 100 mm end to end it is a drain, not a store</td></tr>'
-      + '<tr><td>Standoff</td><td>3 m minimum from any wall for anything holding water in the ground</td></tr>'
+      + '<tr><td>Method inside a zone</td><td>build shoulders up in coarse woodchip without cutting or compacting the invert</td></tr>'
+      + '<tr><td>Method clear of a zone</td><td>may be cut in, placing spoil on the downhill mound (rear pocket)</td></tr>'
+      + '<tr><td>Level</td><td>set out with a water level on site; over 100 mm fall end to end drains instead of storing</td></tr>'
+      + '<tr><td>Standoff</td><td>3 m minimum from house walls for anything concentrating water into the ground</td></tr>'
       + '</tbody></table>'
 
-      + '<h3 class="ps-h3">Rules that bind the machine</h3><ul class="ps-ul">'
-      + '<li><b>Nothing deeper than 50 mm inside a protection zone</b> counts as excavation. Hand dig, hydro-excavate or bore. No root over 30 mm may be cut, and a locating trench is dug along the line nearest the tree first.</li>'
-      + '<li><b>Nothing at all inside a structural root zone</b>, by any method.</li>'
-      + '<li><b>Building up inside a protection zone is capped at 100 mm</b>, hand placed, arborist supervising, and in coarse woodchip rather than soil. Soil over a root plate reduces the air reaching the roots, which is the reason the cap exists. Building up is how paths and beds are made inside a zone; the cap is what makes it safe.</li>'
-      + '<li><b>Keep cut under 500 mm and fill under 400 mm.</b> Beyond that the site classification has to be reassessed. The deepest thing here is the firepit at about 450 mm.</li>'
-      + '<li><b>Near footings:</b> no trench below a 30° line from the footing edge, 45° in clay. Any permanent excavation deeper than 600 mm must be retained or battered.</li>'
-      + '<li><b>No tracking or spoil stockpiles inside a protection zone.</b> Ground protection is rumble boards over 200 mm of coarse woodchip, cellular geotextile, or rated mats.</li>'
-      + '<li><b>Keep the overland flow path along the side boundary clear</b>. No spoil heap, no plant, no materials, at any stage. No trough or mound crosses it either.</li>'
-      + '<li><b>Nothing that puts water into the ground within 3 m of a wall.</b> Troughs, gravel paths and soak pits all stand off; mulch and mounds sit on the surface and do not.</li>'
+      + '<h3 class="ps-h3">Rules for machine work</h3><ul class="ps-ul">'
+      + '<li><b>Inside a protection zone:</b> during construction, excavation deeper than 50 mm requires hand digging, hydro-excavation or boring, with no roots over 30 mm cut and arborist oversight.</li>'
+      + '<li><b>Inside a structural root zone:</b> avoid excavation by any method.</li>'
+      + '<li><b>Building up inside a protection zone:</b> cap added material at 100 mm of coarse woodchip rather than soil so roots keep air exchange.</li>'
+      + '<li><b>Near house walls (within 3.5 m):</b> check with the engineer before cutting more than 500 mm or filling more than 400 mm.</li>'
+      + '<li><b>Near footings:</b> keep service trenches above a 30° line from the footing edge (45° in clay); retain or batter permanent cuts deeper than 600 mm.</li>'
+      + '<li><b>Protection zone tracking:</b> keep machinery and spoil stockpiles out of tree zones unless ground protection mats or rumble boards over 200 mm woodchip are laid.</li>'
+      + '<li><b>Overland flow path:</b> keep the east-north-east side corridor clear of structures, spoil heaps, and stored materials.</li>'
+      + '<li><b>Infiltration standoff:</b> keep troughs, gravel infiltration paths, and soak pits at least 3 m clear of house walls.</li>'
       + '</ul>'
 
-      + '<h3 class="ps-h3">Confirm before the machine arrives</h3><ul class="ps-ul">'
-      + '<li>A benchmark on site, and a level check against the RLs on the drawing.</li>'
-      + '<li>Protection zone fencing up, and the arborist booked for anything inside one.</li>'
-      + '<li>Service locations: dial before you dig. And the garage slab sleeves cast before the slab goes down.</li>'
-      + '<li>Where spoil is stockpiled and where it goes.</li>'
+      + '<h3 class="ps-h3">Confirm before machine work starts</h3><ul class="ps-ul">'
+      + '<li>Confirm a site benchmark against the RLs on the survey plan.</li>'
+      + '<li>Confirm tree protection fencing and arborist attendance if working inside a protection zone.</li>'
+      + '<li>Locate underground services (Before You Dig Australia) and confirm as-built CO 0004 sump and pipe outlets.</li>'
+      + '<li>Confirm spoil stockpile and cart-away access.</li>'
       + '</ul>';
   }
 
@@ -791,7 +788,7 @@ window.PRINTSHEET = (function () {
       ['#8fa073', 'dash', 'Mature canopy'],
       ['#33646b', 'solid', 'Stormwater line and pit'],
       ['#33646b', 'wide', 'Overland flow path: keep clear'],
-      ['#b2622d', 'dash', 'Diversion bund'],
+      ['#b2622d', 'dash', 'Retaining / diversion line'],
       ['key', 'key', 'Element number: see the schedules'],
       ['tree', 'tree', 'Protected tree, numbered as the tree plan numbers it']
     ].map(function (l) {
@@ -844,11 +841,11 @@ window.PRINTSHEET = (function () {
       + '</tbody></table></div>'
       + '<div><h3 class="ps-h3">Planting</h3><table class="ps-tbl"><thead><tr><th>No.</th><th>Plant</th><th class="ps-num">No.</th><th>Mature h × w</th><th>Flower</th><th class="ps-num">Cost</th></tr></thead><tbody>'
       + (plantRows || '<tr><td colspan="6" class="ps-mut">Nothing planted.</td></tr>') + '</tbody></table>'
-      + '<h3 class="ps-h3">Before anything is dug</h3><ul class="ps-ul">'
-      + '<li>Inside a protection zone: hand or hydro excavation only, no root over 30 mm cut, arborist present. Paths and beds built up above existing grade, never cut in.</li>'
-      + '<li>A 900 mm paved apron right around the house, falling away at 1:60. No beds, no irrigation and no taps inside it.</li>'
-      + '<li>The overland flow path along the side boundary stays open and continuous to the street. Nothing gets built across it.</li>'
-      + '<li>Backfill service trenches with the spoil that came out, compacted, not gravel, and plug with clay every 6 m near the house.</li>'
+      + '<h3 class="ps-h3">Site rules</h3><ul class="ps-ul">'
+      + '<li>Inside a protection zone: build paths and beds above existing grade; keep heavier excavation to hand or hydro digging and avoid cutting roots over 30 mm.</li>'
+      + '<li>Keep a 900 mm paved or crushed granite apron falling away from walls at 1:60, avoiding ponding or heavy timer irrigation against footings.</li>'
+      + '<li>Keep the east-north-east overland flow path continuous to the street and clear of structures or stored materials.</li>'
+      + '<li>Backfill service trenches beside the house with compacted native soil rather than porous gravel; check with the plumber whether a clay cut-off collar is warranted.</li>'
       + '</ul></div></div></section>';
 
     /* --- sheet 3: bloom calendar --- */
@@ -1575,59 +1572,56 @@ window.PRINTSHEET = (function () {
     return '<div class="ps-screen">'
       + '<div class="ps-warn">' + WARN + '</div>'
 
-      + '<h4 style="margin:16px 0 2px;font-size:15px">Sheet one, as designed</h4>'
-      + '<p class="ps-fine" style="margin:0 0 8px">The levels on their own. Nothing here asks whether a tree plan or a site classification allows it.</p>'
+      + '<h4 style="margin:16px 0 2px;font-size:15px">Sheet 1: designed levels</h4>'
+      + '<p class="ps-fine" style="margin:0 0 8px">Existing and finished levels on a 2 m grid before applying tree or footing constraints.</p>'
       + '<div class="ps-screen-plan">' + gridSheet(app, cells, false) + '</div>'
       + '<div class="ps-screen-legend" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--color-neutral-700)">'
-      + sw('rgb(160,178,178)', 'made up') + sw('rgb(242,174,152)', 'taken off')
-      + sw('#f4f2ea', 'left alone') + sw('#efeae0', 'under the house, nothing to set out')
+      + sw('rgb(160,178,178)', 'fill') + sw('rgb(242,174,152)', 'cut')
+      + sw('#f4f2ea', 'unchanged') + sw('#efeae0', 'under house')
       + '</div>'
 
       + '<table class="ps-tbl"><tbody>'
-      + '<tr><td>Squares that move at all</td><td class="ps-num">' + moved.length + ' of ' + cells.filter(function (c) { return !c.built; }).length + '</td></tr>'
-      + '<tr><td>Ground to bring in</td><td class="ps-num">' + n1(fill) + ' m³</td></tr>'
-      + '<tr><td>Ground to take off</td><td class="ps-num">' + n1(cut) + ' m³</td></tr>'
+      + '<tr><td>Squares that change level</td><td class="ps-num">' + moved.length + ' of ' + cells.filter(function (c) { return !c.built; }).length + '</td></tr>'
+      + '<tr><td>Fill volume</td><td class="ps-num">' + n1(fill) + ' m³</td></tr>'
+      + '<tr><td>Cut volume</td><td class="ps-num">' + n1(cut) + ' m³</td></tr>'
       + '<tr class="ps-tot"><td>Net</td><td class="ps-num">' + (fill - cut >= 0 ? 'import ' : 'export ') + n1(Math.abs(fill - cut)) + ' m³</td></tr>'
       + '</tbody></table>'
 
-      + '<h4 style="margin:26px 0 2px;font-size:15px">Sheet two, what is in the way</h4>'
-      + '<p class="ps-fine" style="margin:0 0 8px">The same grid and the same numbers, marked where something has an opinion about them.</p>'
+      + '<h4 style="margin:26px 0 2px;font-size:15px">Sheet 2: site constraints</h4>'
+      + '<p class="ps-fine" style="margin:0 0 8px">Same grid overlaid with tree protection zones and cut/fill thresholds.</p>'
       + '<div class="ps-screen-plan">' + gridSheet(app, cells, true) + '</div>'
       + '<div class="ps-screen-legend" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--color-neutral-700)">'
       + '<span style="white-space:nowrap"><span style="display:inline-block;width:11px;height:11px;border:1.6px solid #7a5b2a;vertical-align:-1px"></span> structural root zone</span>'
       + '<span style="white-space:nowrap"><span style="display:inline-block;width:11px;height:11px;border:1px solid #a08a52;vertical-align:-1px"></span> tree protection zone</span>'
-      + sw('#2f6ea8', 'over 400 mm of fill') + sw('#a8332a', 'over 500 mm of cut')
-      + sw('#9c9078', 'no survey here, the fitted surface answers')
+      + sw('#2f6ea8', 'over 400 mm fill') + sw('#a8332a', 'over 500 mm cut')
+      + sw('#9c9078', 'outside survey triangulation (fitted surface)')
       + '</div>'
 
       + '<table class="ps-tbl"><tbody>'
-      + '<tr><td>Squares that move inside a protection zone</td><td class="ps-num">' + inZone.length + '</td></tr>'
-      + '<tr><td>Squares past the 400 mm fill or 500 mm cut limit</td><td class="ps-num">' + over.length + '</td></tr>'
-      + '<tr class="ps-tot"><td>Squares that move and nothing objects to</td><td class="ps-num">' + (moved.length - new Set(inZone.concat(over)).size) + '</td></tr>'
+      + '<tr><td>Changed squares inside a protection zone</td><td class="ps-num">' + inZone.length + '</td></tr>'
+      + '<tr><td>Squares over 400 mm fill or 500 mm cut</td><td class="ps-num">' + over.length + '</td></tr>'
+      + '<tr class="ps-tot"><td>Changed squares clear of constraints</td><td class="ps-num">' + (moved.length - new Set(inZone.concat(over)).size) + '</td></tr>'
       + '</tbody></table>'
 
-      + '<p class="ps-fine">Set out from the survey plan, not from this. The levels here are the surveyor’s surface, exact where they measured and interpolated between, and the goal is what the plan grades to. '
-      + 'A square marked inside a protection zone is not a square you cannot touch. It is one the tree plan wants hand or hydro dug, in the approved scope, with an arborist there. '
-      + 'The 400 mm fill and 500 mm cut marks are the point at which the geotechnical report’s Class P classification has to be looked at again. '
-      + 'Both sheets carry the same numbers, so nothing is being softened on the first one.</p>'
+      + '<p class="ps-fine">Set out from the survey plan, not this grid. '
+      + 'Squares inside a tree protection zone require hand or hydro digging rather than machinery for deeper cuts. '
+      + 'The 400 mm fill and 500 mm cut marks flag where engineer review applies near house footings (within 3.5 m of walls).</p>'
       + '</div>';
   }
 
   /* ---------------------------------------------------------------- water --- */
 
-  /* The half of the drainage design that is not a pipe. Every surface on the plan
-     that puts water into the ground, what it holds, and, for the three that
-     concentrate it. How far it is standing off a wall. Read off the plan, so it
-     answers for the layout as it is now rather than for the one in the handbook. */
+  /* Every surface on the plan that puts water into the ground, what it holds,
+     and how far it sits from house walls. */
   function waterView(app) {
     var w = app.water();
     if (!w.rows.length) {
-      return '<div class="ps-screen"><p class="ps-fine">Nothing on the plan is holding water yet. '
-        + 'Swales, gravel paths, mulched beds and mounds all count here; add one and this fills in.</p></div>';
+      return '<div class="ps-screen"><p class="ps-fine">No infiltration surfaces on the plan yet. '
+        + 'Add swales, gravel paths, mulched beds or mounds to see storage totals.</p></div>';
     }
     var rows = w.rows.map(function (r) {
       var stand = r.eng ? (r.wall == null ? '·'
-        : n1(r.wall) + ' m' + (r.wall < 3 ? ' <b>too close</b>' : '')) : 'on the surface';
+        : n1(r.wall) + ' m' + (r.wall < 3 ? ' <b>too close</b>' : '')) : 'surface only';
       return '<tr><td>' + esc(r.n) + '</td><td class="ps-num">' + n1(r.area) + '</td>'
         + '<td class="ps-num">' + Math.round(r.d * 1000) + '</td>'
         + '<td class="ps-num">' + Math.round(r.vol * 1000).toLocaleString('en-AU') + '</td>'
@@ -1635,410 +1629,18 @@ window.PRINTSHEET = (function () {
     }).join('');
     return '<div class="ps-screen">'
       + '<table class="ps-tbl"><thead><tr><th>Surface</th><th class="ps-num">Area m²</th>'
-      + '<th class="ps-num">Depth mm</th><th class="ps-num">Holds L</th><th>Made of</th>'
-      + '<th class="ps-num">Off the wall</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      + '<th class="ps-num">Depth mm</th><th class="ps-num">Holds L</th><th>Material</th>'
+      + '<th class="ps-num">From wall</th></tr></thead><tbody>' + rows + '</tbody></table>'
       + '<table class="ps-tbl"><tbody>'
-      + '<tr><td>Held where it falls</td><td class="ps-num">' + Math.round(w.held * 1000).toLocaleString('en-AU') + ' L</td></tr>'
-      + '<tr><td>Of that, still working once the mulch is wet</td><td class="ps-num">' + Math.round(w.eng * 1000).toLocaleString('en-AU') + ' L</td></tr>'
-      + '<tr><td>Design storm over the whole block, 5 min, 1 in 10 yr</td><td class="ps-num">' + Math.round(w.storm * 1000).toLocaleString('en-AU') + ' L</td></tr>'
-      + '<tr class="ps-tot"><td>Share of that storm never reaching a pipe</td><td class="ps-num">' + Math.round(w.share * 100) + '%</td></tr>'
+      + '<tr><td>First-flush storage (dry ground)</td><td class="ps-num">' + Math.round(w.held * 1000).toLocaleString('en-AU') + ' L</td></tr>'
+      + '<tr><td>Troughs and gravel storage (once mulch is wet)</td><td class="ps-num">' + Math.round(w.eng * 1000).toLocaleString('en-AU') + ' L</td></tr>'
+      + '<tr><td>Design storm across block (5 min, 1 in 10 yr)</td><td class="ps-num">' + Math.round(w.storm * 1000).toLocaleString('en-AU') + ' L</td></tr>'
+      + '<tr class="ps-tot"><td>Share held on site</td><td class="ps-num">' + Math.round(w.share * 100) + '%</td></tr>'
       + '</tbody></table>'
-      + '<p class="ps-fine">Depth is the working depth of the material, not how deep it is dug: a trough ponds 250 mm at its invert over a battered section, a gravel path is the void in its 150 mm base, and a mound or a mulch blanket holds what the chip itself holds. '
-      + 'These are first-flush figures into dry ground. In sustained rain the chip is already wet and only the troughs and the gravel are still taking water, which is the second line above. '
-      + 'None of it replaces the piped system, and none of it is allowed to change the fact that the overland flow path stays clear. It decides how much of ordinary rain never reaches a pipe at all.</p>'
+      + '<p class="ps-fine">Working depth is storage capacity, not dig depth (250 mm ponding for a trough, 150 mm aggregate base for a gravel path, and declared depth for mulch or mounds). '
+      + 'Infiltration handles ordinary rain; roof downpipes stay piped and the east-north-east overland flow path stays clear.</p>'
       + '</div>';
   }
 
-  /* ------------------------------------------------------- interior --- */
-
-  /* The house itself, which until now was six boxes with a guessed ridge. This
-     draws the architect's model: the plan of what is actually built, and a
-     section cut straight through it.
-
-     The plan and the section share one horizontal scale and one origin, so the
-     section sits under the plan and every wall in it is directly below the wall
-     it cuts. That is the whole point of drawing them together: the owner can
-     put a finger on a wall in the plan and read its height off the section.
-
-     The cut runs in x, which is the fall line, 1 in 19 to the street. So the
-     section also shows the ground falling under the floor, and the floor
-     staying level across it, which is the thing that decides where a step
-     appears at a door. */
-
-  var INTPAD = 1.2;                    /* metres of paper round the house */
-
-  function intBounds(H) {
-    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    var put = function (x, y) {
-      if (x < x0) x0 = x; if (x > x1) x1 = x;
-      if (y < y0) y0 = y; if (y > y1) y1 = y;
-    };
-    H.WALL.forEach(function (w) { put(w[0], w[1]); put(w[2], w[3]); });
-    H.SLAB.forEach(function (s) { s[4].forEach(function (p) { put(p[0], p[1]); }); });
-    H.ROOF.forEach(function (r) { r[5].forEach(function (p) { put(p[0], p[1]); }); });
-    return [x0 - INTPAD, y0 - INTPAD, x1 + INTPAD, y1 + INTPAD];
-  }
-
-  /* A wall drawn as what it is, a rectangle t wide about its axis. */
-  function intWallQuad(w) {
-    var dx = w[2] - w[0], dy = w[3] - w[1], L = Math.hypot(dx, dy);
-    if (L < 1e-6) return null;
-    var nx = -dy / L * (w[4] / 2), ny = dx / L * (w[4] / 2);
-    return [[w[0] + nx, w[1] + ny], [w[2] + nx, w[3] + ny],
-            [w[2] - nx, w[3] - ny], [w[0] - nx, w[1] - ny]];
-  }
-
-  /* Where a segment of the house crosses the cut, and at what height. Roofs
-     carry a z per boundary point, so the roof line in the section is read off
-     the model rather than rebuilt from a pitch. */
-  function intCross(poly, zs, cy) {
-    var hits = [], i, j, a, b, t;
-    for (i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      a = poly[j]; b = poly[i];
-      if ((a[1] > cy) === (b[1] > cy)) continue;
-      t = (cy - a[1]) / (b[1] - a[1]);
-      hits.push([a[0] + (b[0] - a[0]) * t,
-                 zs ? zs[j] + (zs[i] - zs[j]) * t : null]);
-    }
-    return hits.sort(function (p, q) { return p[0] - q[0]; });
-  }
-
-  function interiorView(app) {
-    var H = window.DUFFY_HOUSE;
-    if (!H) return '<div class="ps-screen"><p class="ps-fine">The house model is not loaded.</p></div>';
-
-    var bbox = function (pts) {
-      var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
-      return [Math.min.apply(null, xs), Math.min.apply(null, ys),
-              Math.max.apply(null, xs), Math.max.apply(null, ys)];
-    };
-    var B = intBounds(H), X0 = B[0], X1 = B[2], Y0 = B[1], Y1 = B[3];
-    var W = 250, k = W / (X1 - X0);
-    var sx = function (x) { return (x - X0) * k; };
-    var sy = function (y) { return (Y1 - y) * k; };
-    var PH = (Y1 - Y0) * k;
-
-    /* the cut, stepped by the buttons under the drawing */
-    var cy = app.state && app.state.intCut != null ? app.state.intCut : 12.5;
-    cy = Math.max(Y0 + 0.3, Math.min(Y1 - 0.3, cy));
-
-    var FFL = H.STOREY.reduce(function (m, s) { return s[0] === 'FFL' ? s[1] : m; }, 611.65);
-    var lvlFill = function (z) {
-      return Math.abs(z - FFL) < 0.02 ? '#efe9dd' : (z < FFL ? '#e2dac9' : '#f5f1e8');
-    };
-
-    /* ---- the plan ---- */
-    var plan = '<svg viewBox="0 0 ' + n1(W) + ' ' + n1(PH) + '" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">'
-      + '<rect width="' + n1(W) + '" height="' + n1(PH) + '" fill="' + PAPER + '"/>';
-
-    H.SLAB.forEach(function (s) {
-      plan += '<path d="' + s[4].map(function (p, i) {
-        return (i ? 'L' : 'M') + n1(sx(p[0])) + ' ' + n1(sy(p[1]));
-      }).join('') + 'Z" fill="' + lvlFill(s[0]) + '" stroke="' + FAINT + '" stroke-width="0.25"/>';
-    });
-
-    H.WALL.forEach(function (w) {
-      var q = intWallQuad(w);
-      if (!q) return;
-      plan += '<path d="' + q.map(function (p, i) {
-        return (i ? 'L' : 'M') + n1(sx(p[0])) + ' ' + n1(sy(p[1]));
-      }).join('') + 'Z" fill="' + (w[8] ? INK : '#8d8471') + '"/>';
-    });
-
-    /* Openings are painted over the wall rather than cut out of it: a white
-       rectangle the width of the leaf, then the glyph. Boolean geometry would
-       buy nothing a reader can see.
-
-       The glyph is what the door does. A2.02 draws a swing on the hinged doors
-       and none on the sliders, and eight of the fifteen doors here slide: two
-       full height cavity sliders at 1060, two cavity sliders at 870, one at
-       1100, two two-panel sliding doors and the three track slider at the
-       patio. Drawing them all as swings, which is what this did first, put an
-       arc through eight rooms that have none.
-
-       The leaf is the nominal width off the type name, not the reported one.
-       For a cavity slider the reported width is the pocket: the 1060 sliders
-       report 2.196 m, which would draw a hole twice the door. */
-    H.OPEN.forEach(function (o) {
-      var w = o[6] >= 0 ? H.WALL[o[6]] : null;
-      if (!w) return;
-      var dx = w[2] - w[0], dy = w[3] - w[1], L = Math.hypot(dx, dy);
-      if (L < 1e-6) return;
-      var ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
-      var leaf = o[10] || o[3], panels = o[11] || 1;
-      var hw = Math.min(leaf, 3.6) / 2, ht = w[4] / 2 + 0.03;
-      var pt = function (a, b) { return n1(sx(o[1] + ux * a + nx * b)) + ' ' + n1(sy(o[2] + uy * a + ny * b)); };
-      plan += '<path d="M' + pt(-hw, ht) + 'L' + pt(hw, ht) + 'L' + pt(hw, -ht) + 'L' + pt(-hw, -ht)
-        + 'Z" fill="' + PAPER + '"/>';
-
-      if (o[0] === 'window') {
-        plan += '<path d="M' + pt(-hw, 0) + 'L' + pt(hw, 0) + '" stroke="' + COLI.glass + '" stroke-width="0.7" fill="none"/>';
-        return;
-      }
-      if (o[9] === 'slide') {
-        /* The leaf sits just inside one face and runs back into its pocket.
-           The pocket goes towards whichever end of the host wall has room for
-           it, which is the longer of the two runs either side of the opening. */
-        var t = ((o[1] - w[0]) * ux + (o[2] - w[1]) * uy);
-        var dir = t > L / 2 ? -1 : 1;
-        var off = w[4] * 0.22;
-        var i2;
-        for (i2 = 0; i2 < panels; i2++) {
-          var a0 = -hw + (2 * hw) * i2 / panels, a1 = -hw + (2 * hw) * (i2 + 1) / panels;
-          var b = off * (panels > 1 ? (i2 % 2 ? 1 : -1) : 1);
-          plan += '<path d="M' + pt(a0, b) + 'L' + pt(a1, b) + '" stroke="' + INK
-            + '" stroke-width="' + (panels > 1 ? 0.55 : 0.8) + '" fill="none" stroke-linecap="butt"/>';
-        }
-        if (panels === 1) {
-          /* the pocket, faint, the length of the leaf beyond the jamb */
-          plan += '<path d="M' + pt(dir * hw, off) + 'L' + pt(dir * (hw + 2 * hw), off)
-            + '" stroke="' + FAINT + '" stroke-width="0.4" fill="none" stroke-dasharray="1.2 0.8"/>';
-        }
-        return;
-      }
-      /* hinged: the leaf, and the arc it sweeps */
-      plan += '<path d="M' + pt(-hw, 0) + 'L' + pt(-hw, 2 * hw) + '" stroke="' + MUT + '" stroke-width="0.5" fill="none"/>'
-        + '<path d="M' + pt(hw, 0) + 'A' + n1(2 * hw * k) + ' ' + n1(2 * hw * k) + ' 0 0 1 '
-        + pt(-hw, 2 * hw) + '" fill="none" stroke="' + MUT + '" stroke-width="0.3"/>';
-    });
-
-    H.CWALL.forEach(function (c) {
-      plan += '<rect x="' + n1(sx(c[0])) + '" y="' + n1(sy(c[3])) + '" width="' + n1((c[2] - c[0]) * k)
-        + '" height="' + n1((c[3] - c[1]) * k) + '" fill="none" stroke="' + COLI.glass + '" stroke-width="0.8"/>';
-    });
-
-    /* the cut line, and which way you are looking */
-    plan += '<line x1="0" y1="' + n1(sy(cy)) + '" x2="' + n1(W) + '" y2="' + n1(sy(cy))
-      + '" stroke="' + COLI.cut + '" stroke-width="0.6" stroke-dasharray="4 2"/>'
-      + '<text x="2" y="' + n1(sy(cy) - 1.6) + '" font-size="3.4" fill="' + COLI.cut + '">Section A, y ' + cy.toFixed(1) + ' m</text>';
-
-    plan += '</svg>';
-
-    /* ---- the section ---- */
-    var zLo = 1e9, zHi = -1e9, xi;
-    for (xi = X0; xi <= X1; xi += 0.5) {
-      var g = app.RL(xi, cy), f = app.finRL(xi, cy);
-      if (g < zLo) zLo = g; if (f < zLo) zLo = f;
-      if (g > zHi) zHi = g; if (f > zHi) zHi = f;
-    }
-    H.WALL.forEach(function (w) { if (w[6] > zHi) zHi = w[6]; });
-    H.ROOF.forEach(function (r) { if (r[1] > zHi) zHi = r[1]; });
-    zLo -= 0.6; zHi += 0.5;
-    var SH = (zHi - zLo) * k;
-    var sz = function (z) { return (zHi - z) * k; };
-
-    var sec = '<svg viewBox="0 0 ' + n1(W) + ' ' + n1(SH) + '" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">'
-      + '<rect width="' + n1(W) + '" height="' + n1(SH) + '" fill="' + PAPER + '"/>';
-
-    /* the ground, surveyed and finished, along the cut */
-    var line = function (f) {
-      var d = '', x;
-      for (x = X0; x <= X1 + 0.001; x += 0.25)
-        d += (d ? 'L' : 'M') + n1(sx(x)) + ' ' + n1(sz(f(x)));
-      return d;
-    };
-    var gd = line(function (x) { return app.RL(x, cy); });
-    sec += '<path d="' + gd + 'L' + n1(W) + ' ' + n1(SH) + 'L0 ' + n1(SH) + 'Z" fill="#e6dfd0"/>'
-      + '<path d="' + gd + '" fill="none" stroke="' + COLI.ground + '" stroke-width="0.5"/>'
-      + '<path d="' + line(function (x) { return app.finRL(x, cy); })
-      + '" fill="none" stroke="' + COLI.fin + '" stroke-width="0.6" stroke-dasharray="3 1.6"/>';
-
-    /* roofs first, so a wall drawn after reads in front of the roof behind it */
-    H.ROOF.forEach(function (r) {
-      var hits = intCross(r[5], r[6], cy);
-      if (hits.length < 2) return;
-      /* Drawn as the slab it is, at its own build up, rather than as a line.
-         A hairline read as a wire strung over the walls instead of a roof. */
-      var t = (r[7] || 0.15) * k, i;
-      for (i = 0; i + 1 < hits.length; i += 2) {
-        var ax = sx(hits[i][0]), az = sz(hits[i][1]);
-        var bx = sx(hits[i + 1][0]), bz = sz(hits[i + 1][1]);
-        sec += '<path d="M' + n1(ax) + ' ' + n1(az) + 'L' + n1(bx) + ' ' + n1(bz)
-          + 'L' + n1(bx) + ' ' + n1(bz + t) + 'L' + n1(ax) + ' ' + n1(az + t)
-          + 'Z" fill="' + COLI.roof + '"/>';
-      }
-    });
-
-    /* floors */
-    H.SLAB.forEach(function (s) {
-      var hits = intCross(s[4], null, cy);
-      var i;
-      for (i = 0; i + 1 < hits.length; i += 2)
-        sec += '<rect x="' + n1(sx(hits[i][0])) + '" y="' + n1(sz(s[0]))
-          + '" width="' + n1((hits[i + 1][0] - hits[i][0]) * k) + '" height="' + n1(Math.max(0.35, s[1] * k))
-          + '" fill="' + COLI.floor + '"/>';
-    });
-
-    /* walls that the cut passes through, drawn cut: base to top, t wide */
-    var cutWalls = [];
-    H.WALL.forEach(function (w, i) {
-      var q = intWallQuad(w);
-      if (!q) return;
-      var hits = intCross(q, null, cy);
-      if (hits.length < 2) return;
-      var x0 = hits[0][0], x1 = hits[hits.length - 1][0];
-      cutWalls.push(i);
-      sec += '<rect x="' + n1(sx(x0)) + '" y="' + n1(sz(w[6])) + '" width="' + n1(Math.max(0.5, (x1 - x0) * k))
-        + '" height="' + n1(Math.max(0.5, (w[6] - w[5]) * k)) + '" fill="' + (w[8] ? INK : '#8d8471') + '"/>';
-    });
-
-    /* an opening in a cut wall is a hole in it, so it is painted back out */
-    H.OPEN.forEach(function (o) {
-      if (o[6] < 0 || cutWalls.indexOf(o[6]) < 0) return;
-      var w = H.WALL[o[6]], q = intWallQuad(w), hits = intCross(q, null, cy);
-      if (hits.length < 2) return;
-      var x0 = hits[0][0], x1 = hits[hits.length - 1][0];
-      sec += '<rect x="' + n1(sx(x0)) + '" y="' + n1(sz(o[5] + o[4])) + '" width="' + n1(Math.max(0.5, (x1 - x0) * k))
-        + '" height="' + n1(Math.max(0.5, o[4] * k)) + '" fill="' + PAPER + '"/>'
-        + '<line x1="' + n1(sx(x0)) + '" y1="' + n1(sz(o[5] + o[4])) + '" x2="' + n1(sx(x1)) + '" y2="' + n1(sz(o[5] + o[4]))
-        + '" stroke="' + MUT + '" stroke-width="0.3"/>';
-    });
-
-    /* the levels worth naming, as a line each with its RL */
-    [['FFL', FFL], ['FCL', H.STOREY.reduce(function (m, s) { return s[0] === 'FCL' ? s[1] : m; }, 614.165)]]
-      .forEach(function (L) {
-        sec += '<line x1="0" y1="' + n1(sz(L[1])) + '" x2="' + n1(W) + '" y2="' + n1(sz(L[1]))
-          + '" stroke="' + RULE + '" stroke-width="0.25" stroke-dasharray="2 2"/>'
-          + '<text x="' + n1(W - 1) + '" y="' + n1(sz(L[1]) - 1) + '" text-anchor="end" font-size="3.2" fill="' + MUT + '">'
-          + L[0] + ' ' + L[1].toFixed(2) + '</text>';
-      });
-    sec += '</svg>';
-
-    /* ---- what the section is standing on ---- */
-    var gLo = app.RL(X0 + INTPAD, cy), gHi = app.RL(X1 - INTPAD, cy);
-    var nCut = cutWalls.length;
-    var rows = ''
-      + '<tr><td>Cut at</td><td class="ps-num">y ' + cy.toFixed(1) + ' m</td></tr>'
-      + '<tr><td>Walls cut</td><td class="ps-num">' + nCut + '</td></tr>'
-      + '<tr><td>Finished floor</td><td class="ps-num">' + FFL.toFixed(2) + ' m</td></tr>'
-      + '<tr><td>Ground under the cut, reserve end to street end</td><td class="ps-num">'
-      + gLo.toFixed(2) + ' to ' + gHi.toFixed(2) + ' m</td></tr>'
-      + '<tr class="ps-tot"><td>Floor above ground at the street end</td><td class="ps-num">'
-      + Math.round((FFL - gHi) * 1000) + ' mm</td></tr>';
-
-    /* ---- the levels, throughout rather than at the three dimensioned points ---- */
-
-    /* The architect dimensions three levels on the elevations and the sections.
-       The model carries a level on every slab, so the question of whether the
-       floor levels are right everywhere can be answered rather than assumed. */
-    var polyArea = function (p) {
-      var a = 0, i, j;
-      for (i = 0, j = p.length - 1; i < p.length; j = i++) a += p[j][0] * p[i][1] - p[i][0] * p[j][1];
-      return Math.abs(a) / 2;
-    };
-    var byLevel = {};
-    H.SLAB.forEach(function (s) {
-      var k = s[0].toFixed(3);
-      if (!byLevel[k]) byLevel[k] = {a: 0, n: 0, names: {}};
-      byLevel[k].a += polyArea(s[4]); byLevel[k].n++;
-      byLevel[k].names[s[3].replace('Floor:', '').split(':')[0].replace(/ - \d+$/, '')] = 1;
-    });
-    var DIM = {'611.650': 'FFL, dimensioned 611.65', '611.652': 'FFL, dimensioned 611.65',
-               '611.070': 'sunken lounge, dimensioned 611.07', '611.072': 'sunken lounge, dimensioned 611.07'};
-    var lvlRows = Object.keys(byLevel).sort().map(function (k) {
-      var v = byLevel[k], off = Math.round((parseFloat(k) - FFL) * 1000);
-      return '<tr><td>' + k + '</td><td class="ps-num">' + (off === 0 ? '0' : (off > 0 ? '+' : '') + off)
-        + '</td><td class="ps-num">' + v.a.toFixed(1) + '</td><td>'
-        + esc(DIM[k] || Object.keys(v.names).join(', ')) + '</td></tr>';
-    }).join('');
-
-    /* ---- the sunken lounge ---- */
-    var SUNK = H.STOREY.reduce(function (m, s) { return s[0] === 'SUNKEN LOUNGE' ? s[1] : m; }, 611.07);
-    var sunkSlabs = H.SLAB.filter(function (s) { return Math.abs(s[0] - SUNK) < 0.01; });
-    var sunkTxt = '';
-    if (sunkSlabs.length) {
-      var sb = bbox([].concat.apply([], sunkSlabs.map(function (s) { return s[4]; })));
-      var sMid = [(sb[0] + sb[2]) / 2, (sb[1] + sb[3]) / 2];
-      var sGround = app.RL(sMid[0], sMid[1]);
-      sunkTxt = '<h3 class="ps-h3">The sunken lounge</h3><ul class="ps-fine">'
-        + '<li>It is at ' + SUNK.toFixed(2) + ', ' + Math.round((FFL - SUNK) * 1000)
-        + ' mm below the rest of the floor. That matches the architect\u2019s dimension.</li>'
-        + '<li>It sits at x ' + sb[0].toFixed(1) + ' to ' + sb[2].toFixed(1) + ', y ' + sb[1].toFixed(1)
-        + ' to ' + sb[3].toFixed(1) + ', in the east wing, over ' + polyArea(sunkSlabs[0][4]).toFixed(1) + ' m\u00b2 of slab.</li>'
-        + '<li>The surveyed ground under it is ' + sGround.toFixed(2) + '. The floor sits '
-        + Math.abs(Math.round((SUNK - sGround) * 1000)) + ' mm ' + (SUNK > sGround ? 'above' : 'below') + ' it.</li>'
-        + '</ul>';
-    }
-
-    /* ---- what is under the house, and what can come off it ---- */
-
-    /* The app has been treating the house as six rectangles, which is 284.4 m²
-       of ground. The model's own footprint is smaller, and the difference is
-       ground that can be stripped and regraded after all. */
-    var STRIP = 0.1;                    /* the topsoil strip this assumes, in metres */
-    var rings = H.OUTLINE;
-    var inHouse = function (x, y) {
-      var c = false, r, i, j, p;
-      for (r = 0; r < rings.length; r++) {
-        p = rings[r];
-        for (i = 0, j = p.length - 1; i < p.length; j = i++)
-          if ((p[i][1] > y) !== (p[j][1] > y) &&
-              x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c;
-      }
-      return c;
-    };
-    var CG = 0.25, cut = 0, fill = 0, nIn = 0, xg, yg;
-    for (xg = B[0]; xg <= B[2]; xg += CG) for (yg = B[1]; yg <= B[3]; yg += CG) {
-      if (!inHouse(xg, yg)) continue;
-      nIn++;
-      var d = app.RL(xg, yg) - FFL;
-      if (d > 0) cut += d * CG * CG; else fill -= d * CG * CG;
-    }
-    var boxArea = 0;
-    H.BOXH.forEach(function (b) { boxArea += (b[3] - b[1]) * (b[4] - b[2]); });
-    var freed = boxArea - H.FOOTPRINT;
-
-    var qtyRows = ''
-      + '<tr><td>Ground actually under the house</td><td class="ps-num">' + H.FOOTPRINT.toFixed(1) + ' m²</td></tr>'
-      + '<tr><td>What the six boxes were claiming</td><td class="ps-num">' + boxArea.toFixed(1) + ' m²</td></tr>'
-      + '<tr><td>Ground the boxes were holding that is open</td><td class="ps-num">' + freed.toFixed(1) + ' m²</td></tr>'
-      + '<tr><td>Cut to bring the ground under the house down to floor</td><td class="ps-num">' + cut.toFixed(1) + ' m³</td></tr>'
-      + '<tr><td>Ground below floor level, spanned rather than filled</td><td class="ps-num">' + fill.toFixed(1) + ' m³</td></tr>'
-      + '<tr><td>Of that, under the new build</td><td class="ps-num">' + H.FOOTPRINT_NEW.toFixed(1) + ' m²</td></tr>'
-      + '<tr class="ps-tot"><td>Topsoil off the new build at ' + Math.round(STRIP * 1000) + ' mm</td><td class="ps-num">'
-      + (H.FOOTPRINT_NEW * STRIP).toFixed(1) + ' m³</td></tr>';
-
-    return '<div class="ps-screen">'
-      + '<div class="ps-screen-plan">' + plan + '</div>'
-      + '<div class="ps-btnrow">'
-      + '<button data-int-cut="-0.5" class="ps-print-btn">Move the cut back</button>'
-      + '<button data-int-cut="0.5" class="ps-print-btn">Move the cut forward</button>'
-      + '</div>'
-      + '<div class="ps-screen-plan">' + sec + '</div>'
-      + '<table class="ps-tbl"><tbody>' + rows + '</tbody></table>'
-      + '<ul class="ps-fine">'
-      + '<li>The plan and the section share one scale. A wall in the section sits under the wall it cuts.</li>'
-      + '<li>Walls in ink are external. The model flags all 67 as external, so the floor decides it instead.</li>'
-      + '<li>Eight of the fifteen doors slide, so only the seven hinged ones carry a swing. Type and leaf width come off the family name, checked against A2.02.</li>'
-      + '<li>Roof lines are the heights the model carries. The ' + H.ROOF.length + ' roofs set the ridges and eaves the sun map uses.</li>'
-      + '<li>The ground is the surveyor\u2019s surface, dashed where the design finishes it.</li>'
-      + '<li>From ' + esc(H.SRC) + ', placed by tools/house-extract.js.</li>'
-      + ((H.ROOF_PARTIAL && H.ROOF_PARTIAL.length)
-         ? '<li>' + H.ROOF_PARTIAL.length + ' roofs came across as one pitch of their two, so the section draws part of them. Their ridge and eave are right.</li>'
-         : '')
-      + '</ul>'
-      + '<h3 class="ps-h3">Every level the model carries</h3>'
-      + '<table class="ps-tbl"><thead><tr><th>RL</th><th class="ps-num">Off FFL mm</th>'
-      + '<th class="ps-num">Area m\u00b2</th><th>What is on it</th></tr></thead><tbody>' + lvlRows + '</tbody></table>'
-      + '<ul class="ps-fine">'
-      + '<li>The architect dimensions three levels. The model carries one on every slab. They agree.</li>'
-      + '<li>Two levels are new to the app. The garage floor is 611.535, 115 mm below the house. The apron is 611.575.</li>'
-      + '<li>The app held one finished floor for the whole building.</li>'
-      + '<li>Areas sum every slab at a level. A finish laid over an underlay counts twice.</li>'
-      + '</ul>'
-      + sunkTxt
-      + '<h3 class="ps-h3">What is under the house</h3>'
-      + '<table class="ps-tbl"><tbody>' + qtyRows + '</tbody></table>'
-      + '<ul class="ps-fine">'
-      + '<li>The footprint is traced on a 50 mm grid: every wall, and every floor slab under a roof. That leaves out the driveway apron and the brick paving.</li>'
-      + '<li>Cut and fill are sampled on a 250 mm grid against the surveyed surface. They cover the footprint only. The block figure is on the Works page.</li>'
-      + '<li>The house stands above the ground almost everywhere. The second line is the void a floor spans, not fill to import.</li>'
-      + '<li>Topsoil comes off the new build at the ' + Math.round(STRIP * 1000) + ' mm the borehole logs record for the silty sand. The six boxes made that 55 m\u00b2 and 5.5 m\u00b3.</li>'
-      + '<li>Stripping the whole footprint would give ' + (H.FOOTPRINT * STRIP).toFixed(1) + ' m\u00b3. The existing house is not coming up.</li>'
-      + '</ul>'
-
-      + '</div>';
-  }
-
-  return {open: open, close: close, build: build, bloomChart: bloomChart, earthView: earthView, levelsView: levelsView, waterView: waterView, isoView: isoView, gridView: gridView, interiorView: interiorView};
+  return {open: open, close: close, build: build, bloomChart: bloomChart, earthView: earthView, levelsView: levelsView, waterView: waterView, isoView: isoView, gridView: gridView};
 })();

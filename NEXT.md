@@ -62,8 +62,7 @@ disappears if it left no trace worth keeping. Git history is the log.
   block, `house-data.js` is what the app reads. The IFC is 54.7 MB and stays out
   of the repo, as the survey DWG does. The fit is the building's own grid angle
   and lands inside the app's building envelope to 20 mm.
-- Interior is a screen: the plan of what is built, and a section cut through it,
-  sharing one scale. The cut steps in half metres.
+- The standalone Interior screen was removed in `v52` (the IFC house model stays in `house-data.js` for the 2D plan and interactive 3D view).
 - The massing comes off the roofs. Five of the six boxes moved more than 100 mm,
   and the sun map fell 2.0 per cent. That grid total is in `tools/baseline.json`
   under `_sun`, because nothing else was watching it.

@@ -160,10 +160,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
         <div style="font-size:10.5px;font-weight:600;letter-spacing:.2px">Risks</div>
       </div>
-      <div onClick="{{ navInterior.go }}" style="{{ navInterior.style }}" style-hover="background:var(--color-neutral-300)">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7a1 1 0 0 1 .5-.87l8-4.6a1 1 0 0 1 1 0l8 4.6A1 1 0 0 1 21 7v14"></path><path d="M3 21h18"></path><path d="M9 21v-6h6v6"></path><path d="M9 11h.01"></path><path d="M15 11h.01"></path></svg>
-        <div style="font-size:10.5px;font-weight:600;letter-spacing:.2px">Interior</div>
-      </div>
       <div onClick="{{ navAsk.go }}" style="{{ navAsk.style }}" style-hover="background:var(--color-neutral-300)">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
         <div style="font-size:10.5px;font-weight:600;letter-spacing:.2px">Ask</div>
@@ -192,7 +188,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
           </div>
         </div>
-        <div onClick="{{ printSet }}" style="display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:transparent;font-size:13px;font-weight:600;color:var(--color-neutral-700);cursor:pointer" style-hover="background:var(--color-neutral-200)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>Print</div><div onClick="{{ undo }}" style="padding:9px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:transparent;font-size:13px;font-weight:600;color:var(--color-neutral-700);cursor:pointer" style-hover="background:var(--color-neutral-200)">Undo</div>
+        <div onClick="{{ printSet }}" style="display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:transparent;font-size:13px;font-weight:600;color:var(--color-neutral-700);cursor:pointer" style-hover="background:var(--color-neutral-200)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>Print</div><div onClick="{{ undo }}" title="{{ undoTip }}" style="{{ undoStyle }}" style-hover="background:var(--color-neutral-200)">Undo</div>
       </div>
 
       <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}">
@@ -204,8 +200,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
               <div onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</div>
             </sc-for>
           </div>
-          <div style="padding:0 10px 8px">
-            <input value="{{ q }}" onInput="{{ onQuery }}" placeholder="{{ searchHint }}" style="width:100%;font:inherit;font-size:13px;padding:9px 13px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;color:var(--color-text);outline:none">
+          <div style="padding:0 10px 8px;position:relative">
+            <input value="{{ q }}" onInput="{{ onQuery }}" placeholder="{{ searchHint }}" style="width:100%;font:inherit;font-size:13px;padding:9px 30px 9px 13px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;color:var(--color-text);outline:none">
+            <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ clearQuery }}" title="Clear search" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--color-neutral-600);cursor:pointer;background:var(--color-neutral-200)">×</div>
+            </sc-if>
           </div>
           <sc-if value="{{ isPlants }}" hint-placeholder-val="{{ true }}">
             <div style="padding:0 10px 8px;display:flex;flex-wrap:wrap;gap:5px">
@@ -220,11 +219,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
               <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="4">
                 <div onClick="{{ p.go }}" style="{{ p.style }}" style-hover="background:var(--color-neutral-200)">
                   <div style="{{ p.dot }}"></div>
-                  <div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:500">{{ p.name }}</div>
+                  <div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:500" title="{{ p.name }}">{{ p.name }}</div>
                   <div style="font-size:11px;color:var(--color-neutral-600);white-space:nowrap">{{ p.meta }}</div>
                 </div>
               </sc-for>
             </sc-for>
+            <sc-if value="{{ noPalMatches }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:18px 10px;text-align:center">
+                <div style="font-size:12.5px;color:var(--color-neutral-600);margin-bottom:9px">No matches for those filters.</div>
+                <div onClick="{{ resetPal }}" style="display:inline-block;padding:6px 13px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12px;font-weight:600;color:var(--color-neutral-700);cursor:pointer">Reset filters</div>
+              </div>
+            </sc-if>
           </div>
           <div style="padding:9px 11px;border-top:1px solid var(--color-divider);font-size:11px;line-height:1.4;color:var(--color-neutral-600)">{{ palHint }}</div>
         </div>
@@ -233,17 +238,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
         <div style="{{ stageCol }}">
           <div style="position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;gap:8px;align-items:flex-start;pointer-events:none">
             <div style="display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);pointer-events:auto">
-              <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+              <sc-for list="{{ modes }}" as="m" hint-placeholder-count="4">
                 <div onClick="{{ m.go }}" style="{{ m.style }}">{{ m.label }}</div>
               </sc-for>
             </div>
-            <div style="display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);pointer-events:auto">
-              <sc-for list="{{ presets }}" as="p" hint-placeholder-count="3">
-                <div onClick="{{ p.go }}" style="{{ p.style }}">{{ p.label }}</div>
-              </sc-for>
-            </div>
+            <sc-if value="{{ not3d }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);pointer-events:auto">
+                <sc-for list="{{ presets }}" as="p" hint-placeholder-count="3">
+                  <div onClick="{{ p.go }}" style="{{ p.style }}">{{ p.label }}</div>
+                </sc-for>
+              </div>
+            </sc-if>
             <div style="flex:1"></div>
-            <div onClick="{{ toggleLayers }}" style="padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);font-size:12.5px;font-weight:600;color:var(--color-neutral-700);cursor:pointer;pointer-events:auto">Layers</div>
+            <sc-if value="{{ not3d }}" hint-placeholder-val="{{ true }}">
+              <div onClick="{{ toggleLayers }}" style="padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);font-size:12.5px;font-weight:600;color:var(--color-neutral-700);cursor:pointer;pointer-events:auto">Layers</div>
+            </sc-if>
             <div onClick="{{ toggleExpand }}" title="{{ expandLabel }}" style="width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;color:var(--color-neutral-700);cursor:pointer;pointer-events:auto">
               <sc-if value="{{ isExpanded }}" hint-placeholder-val="{{ false }}">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6H3"></path><path d="M21 9h-6V3"></path><path d="M15 21v-6h6"></path><path d="M3 15h6v6"></path></svg>
@@ -253,8 +262,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
               </sc-if>
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;pointer-events:auto">
-              <div onClick="{{ zoomIn }}" style="width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--color-neutral-700);cursor:pointer">+</div>
-              <div onClick="{{ zoomOut }}" style="width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--color-neutral-700);cursor:pointer">−</div>
+              <div onClick="{{ zoomIn }}" title="Zoom in" style="width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--color-neutral-700);cursor:pointer">+</div>
+              <div onClick="{{ zoomOut }}" title="Zoom out" style="width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--color-neutral-700);cursor:pointer">−</div>
             </div>
           </div>
 
@@ -287,27 +296,33 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
           <sc-if value="{{ is3d }}" hint-placeholder-val="{{ false }}"><div ref="{{ view3dRef }}" style="flex:1;min-height:0;background:#cad9e6"></div></sc-if>
 
           <sc-if value="{{ hud }}" hint-placeholder-val="{{ false }}">
-            <div ref="{{ hudRef }}" style="position:absolute;left:14px;bottom:14px;z-index:3;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);font-size:12px;color:var(--color-neutral-700);font-variant-numeric:tabular-nums;pointer-events:none">{{ hud }}</div>
+            <div ref="{{ hudRef }}" style="position:absolute;left:14px;top:60px;z-index:3;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm);font-size:12px;color:var(--color-neutral-700);font-variant-numeric:tabular-nums;pointer-events:none">{{ hud }}</div>
           </sc-if>
 
           <sc-if value="{{ armedName }}" hint-placeholder-val="{{ true }}">
-            <div style="position:absolute;left:50%;transform:translateX(-50%);top:64px;z-index:4;padding:8px 16px;border-radius:999px;background:var(--color-accent);color:#fff;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-md);pointer-events:none">Tap the plan to place {{ armedName }}</div>
+            <div style="position:absolute;left:50%;transform:translateX(-50%);top:64px;z-index:4;padding:6px 8px 6px 16px;border-radius:999px;background:var(--color-accent);color:#fff;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px"><span>Click the plan to place {{ armedName }}</span><div onClick="{{ clearArmed }}" title="Cancel" style="width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px">×</div></div>
           </sc-if>
 
           <sc-if value="{{ showSunBar }}" hint-placeholder-val="{{ true }}">
-            <div style="flex:0 0 auto;padding:12px 18px 14px;background:#fff;border-top:1px solid var(--color-divider);display:flex;gap:20px;align-items:center">
-              <div style="flex:1;min-width:0">
+            <div style="flex:0 0 auto;padding:10px 18px 12px;background:#fff;border-top:1px solid var(--color-divider);display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center">
+              <div style="flex:1 1 160px;min-width:0">
                 <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--color-neutral-600);margin-bottom:2px"><span>Date</span><span>{{ dayLabel }}</span></div>
                 <input type="range" min="1" max="365" value="{{ doy }}" onInput="{{ onDay }}" style="width:100%">
               </div>
-              <div style="flex:1;min-width:0">
+              <div style="flex:1 1 160px;min-width:0">
                 <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--color-neutral-600);margin-bottom:2px"><span>Time</span><span>{{ timeLabel }}</span></div>
                 <input type="range" min="5" max="20" step="0.25" value="{{ hour }}" onInput="{{ onHour }}" style="width:100%">
               </div>
-              <div style="display:flex;gap:5px">
+              <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
                 <sc-for list="{{ seasons }}" as="s" hint-placeholder-count="3">
                   <div onClick="{{ s.go }}" style="{{ s.style }}">{{ s.label }}</div>
                 </sc-for>
+                <sc-if value="{{ is3d }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:1px;height:20px;background:var(--color-divider);margin:0 4px"></div>
+                  <sc-for list="{{ grow3d }}" as="g" hint-placeholder-count="3">
+                    <div onClick="{{ g.go }}" style="{{ g.style }}">{{ g.label }}</div>
+                  </sc-for>
+                </sc-if>
               </div>
             </div>
           </sc-if>
@@ -323,8 +338,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
           </sc-if>
         </div>
 
-        <div class="ls-scroll" style="{{ inspCol }}">
-          <div class="ls-scroll" style="flex:1 1 290px;min-width:0;max-height:100%;border-radius:18px;background:var(--color-neutral-100);padding:12px 13px">
+        <div style="{{ inspCol }}">
+          <div style="flex:1.35 1 320px;min-width:0;align-self:flex-start;border-radius:18px;background:var(--color-neutral-100);padding:12px 14px">
             <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-neutral-600);margin-bottom:7px">{{ selKicker }}</div>
             <div style="font-family:'Caprasimo';font-size:17px;line-height:1.2;margin-bottom:9px">{{ selName }}</div>
             <sc-for list="{{ selRows }}" as="r" hint-placeholder-count="4">
@@ -345,9 +360,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
             <sc-if value="{{ selVerdict }}" hint-placeholder-val="{{ true }}">
               <div style="{{ verdictStyle }}">{{ selVerdict }}</div>
             </sc-if>
-            <!-- The one thing here you set rather than read: how far the ground
-                 behind this is being made up. Cut and fill come off the survey;
-                 carted-in material cannot, so it has to be declared. -->
             <sc-if value="{{ hasBuild }}" hint-placeholder-val="{{ true }}">
               <div style="margin-top:12px;padding-top:11px;border-top:1px solid var(--color-divider)">
                 <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-neutral-600);margin-bottom:7px">Ground made up behind it</div>
@@ -373,28 +385,28 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
             </sc-if>
           </div>
 
-          <div style="flex:1 1 272px;min-width:0;align-self:flex-start;border-radius:18px;background:var(--color-neutral-100);padding:12px 13px">
+          <div style="flex:1 1 260px;min-width:0;align-self:flex-start;border-radius:18px;background:var(--color-neutral-100);padding:12px 14px">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px">
-              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-neutral-600)">Running total</div>
-              <div onClick="{{ goStages }}" style="font-size:11.5px;font-weight:600;color:var(--color-accent-700);cursor:pointer">Stage it →</div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-neutral-600)">Quantities &amp; materials</div>
+              <div onClick="{{ goStages }}" style="font-size:11.5px;font-weight:600;color:var(--color-accent-700);cursor:pointer">Stages →</div>
             </div>
-            <div style="font-family:'Caprasimo';font-size:28px;line-height:1">{{ costLabel }}</div>
-            <div style="font-size:12px;color:var(--color-neutral-600);margin:3px 0 9px">of $10,000 · materials only, your labour</div>
-            <div style="height:9px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden"><div style="{{ barStyle }}"></div></div>
+            <div style="font-family:'Caprasimo';font-size:26px;line-height:1">{{ costLabel }}</div>
+            <div style="font-size:11.5px;color:var(--color-neutral-600);margin:3px 0 9px">materials estimate · own labour</div>
+            <div style="height:7px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden;margin-bottom:4px"><div style="{{ barStyle }}"></div></div>
             <sc-for list="{{ qtyRows }}" as="r" hint-placeholder-count="5">
-              <div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--color-divider);font-size:12.5px;margin-top:2px">
+              <div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--color-divider);font-size:12.5px">
                 <span style="color:var(--color-neutral-600)">{{ r.k }}</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{ r.v }}</span>
               </div>
             </sc-for>
           </div>
 
-          <div style="flex:1 1 272px;min-width:0;align-self:flex-start;border-radius:18px;background:var(--color-neutral-100);padding:12px 13px">
+          <div style="flex:1 1 260px;min-width:0;align-self:flex-start;border-radius:18px;background:var(--color-neutral-100);padding:12px 14px">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px">
               <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-neutral-600)">Notes</div>
               <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ schemeName }}</div>
             </div>
             <textarea value="{{ notes }}" onInput="{{ onNotes }}" placeholder="{{ notesHint }}" style="width:100%;min-height:132px;font:inherit;font-size:12.5px;line-height:1.5;padding:10px 12px;border-radius:14px;border:1.5px solid var(--color-neutral-300);background:#fff;color:var(--color-text);outline:none;resize:vertical"></textarea>
-            <div style="font-size:11.5px;color:var(--color-neutral-600);margin-top:6px">Kept with this scheme, and carried into the brief the Ask screen hands to Claude.</div>
+            <div style="font-size:11.5px;color:var(--color-neutral-600);margin-top:6px">Saved with this scheme and included when you use Ask.</div>
           </div>
         </div>
         </div>
@@ -403,36 +415,28 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 
       <sc-if value="{{ isIssues }}" hint-placeholder-val="{{ true }}">
         <div class="ls-scroll" style="flex:1;min-height:0;padding:18px 26px 26px">
-          <div style="display:flex;gap:8px;margin-bottom:16px">
-            <sc-for list="{{ issueFilters }}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+            <sc-for list="{{ issueFilters }}" as="f" hint-placeholder-count="4">
               <div onClick="{{ f.go }}" style="{{ f.style }}">{{ f.label }}</div>
             </sc-for>
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;max-width:900px">
+          <div style="display:flex;flex-direction:column;gap:10px;max-width:1040px">
             <sc-for list="{{ issueList }}" as="i" hint-placeholder-count="5">
-              <div style="border-radius:20px;background:var(--color-neutral-100);padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+              <div style="border-radius:20px;background:var(--color-neutral-100);padding:15px 18px;display:flex;gap:14px;align-items:flex-start">
                 <div style="{{ i.chip }}">{{ i.sevLabel }}</div>
                 <div style="flex:1;min-width:0">
                   <div style="font-size:15px;font-weight:600;margin-bottom:4px">{{ i.title }}</div>
                   <div style="font-size:13px;line-height:1.55;color:var(--color-neutral-700);text-wrap:pretty">{{ i.body }}</div>
                 </div>
                 <sc-if value="{{ i.hasShow }}" hint-placeholder-val="{{ true }}">
-                  <div onClick="{{ i.show }}" style="flex:0 0 auto;padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--color-neutral-300);font-size:12.5px;font-weight:600;cursor:pointer;color:var(--color-neutral-700)" style-hover="background:var(--color-neutral-200)">Show me</div>
+                  <div onClick="{{ i.show }}" style="flex:0 0 auto;padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--color-neutral-300);font-size:12.5px;font-weight:600;cursor:pointer;color:var(--color-neutral-700)" style-hover="background:var(--color-neutral-200)">Show on plan</div>
                 </sc-if>
               </div>
             </sc-for>
           </div>
           <sc-if value="{{ noIssues }}" hint-placeholder-val="{{ true }}">
-            <div style="border-radius:20px;background:var(--color-accent-2-100);padding:22px;max-width:520px;font-size:14px;color:var(--color-accent-2-800)">Nothing is clashing. Every element sits clear of the root zones, the buildings, the boundary and the flow path.</div>
+            <div style="border-radius:20px;background:var(--color-accent-2-100);padding:22px;max-width:520px;font-size:14px;color:var(--color-accent-2-800)">No items match this filter.</div>
           </sc-if>
-        </div>
-      </sc-if>
-
-      <!-- The house from the architect's IFC model. One ref, because the plan
-           and the section are one drawing pair built by printsheet.js. -->
-      <sc-if value="{{ isInterior }}" hint-placeholder-val="{{ false }}">
-        <div class="ls-scroll" style="flex:1;min-height:0;padding:18px 26px 40px">
-          <div ref="{{ interiorRef }}" style="max-width:820px"></div>
         </div>
       </sc-if>
 
@@ -534,9 +538,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 
       <sc-if value="{{ isStages }}" hint-placeholder-val="{{ true }}">
         <div class="ls-scroll" style="flex:1;min-height:0;padding:18px 26px 26px">
-          <div style="display:flex;gap:14px;align-items:stretch">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
             <sc-for list="{{ stages }}" as="s" hint-placeholder-count="3">
-              <div style="flex:1;min-width:0;border-radius:24px;background:var(--color-neutral-100);padding:16px;display:flex;flex-direction:column">
+              <div style="flex:1 1 280px;min-width:0;border-radius:24px;background:var(--color-neutral-100);padding:16px;display:flex;flex-direction:column">
                 <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-neutral-600)">{{ s.when }}</div>
                 <div style="font-family:'Caprasimo';font-size:19px;line-height:1.15;margin:4px 0 2px">{{ s.title }}</div>
                 <div style="font-size:12.5px;color:var(--color-neutral-700);line-height:1.5;margin-bottom:10px">{{ s.why }}</div>
@@ -547,19 +551,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
                 <div style="height:8px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden;margin-bottom:12px"><div style="{{ s.bar }}"></div></div>
                 <div style="display:flex;flex-direction:column;gap:5px">
                   <sc-for list="{{ s.items }}" as="it" hint-placeholder-count="5">
-                    <div style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:14px;background:#fff">
+                    <div style="display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:14px;background:#fff">
                       <div style="{{ it.dot }}"></div>
-                      <div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:500">{{ it.name }}</div>
+                      <div onClick="{{ it.go }}" title="Show on plan" style="flex:1;min-width:0;cursor:pointer">
+                        <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:500">{{ it.name }}</div>
+                        <div style="font-size:10.5px;color:var(--color-neutral-600)">{{ it.loc }}</div>
+                      </div>
                       <div style="font-size:11.5px;color:var(--color-neutral-600);font-variant-numeric:tabular-nums">{{ it.cost }}</div>
-                      <div onClick="{{ it.move }}" style="width:24px;height:24px;border-radius:999px;background:var(--color-neutral-200);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--color-neutral-700);cursor:pointer">→</div>
+                      <div onClick="{{ it.move }}" title="Move to next stage" style="width:24px;height:24px;border-radius:999px;background:var(--color-neutral-200);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--color-neutral-700);cursor:pointer">→</div>
                     </div>
                   </sc-for>
                 </div>
               </div>
             </sc-for>
           </div>
-          <div style="margin-top:16px;border-radius:24px;background:var(--color-accent-2-100);padding:18px 20px;max-width:1000px">
-            <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-accent-2-700);margin-bottom:8px">Order that has to hold</div>
+          <div style="margin-top:16px;border-radius:24px;background:var(--color-accent-2-100);padding:18px 20px;max-width:1040px">
+            <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--color-accent-2-700);margin-bottom:8px">Build sequence</div>
             <sc-for list="{{ sequence }}" as="s" hint-placeholder-count="4">
               <div style="display:flex;gap:11px;padding:6px 0;font-size:13px;line-height:1.5;color:var(--color-accent-2-900)">
                 <div style="flex:0 0 20px;height:20px;border-radius:999px;background:var(--color-accent-2-500);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ s.n }}</div>
@@ -593,7 +600,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
             </div>
             <div style="flex:0 0 auto;padding:12px 24px 18px;border-top:1px solid var(--color-divider)">
               <div style="display:flex;gap:10px;align-items:center;max-width:760px">
-                <input value="{{ askQ }}" onInput="{{ onAsk }}" onKeyDown="{{ onAskKey }}" placeholder="Ask about the site, the plan, the money…" style="flex:1;font:inherit;font-size:14px;padding:13px 18px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;outline:none;color:var(--color-text)">
+                <input value="{{ askQ }}" onInput="{{ onAsk }}" onKeyDown="{{ onAskKey }}" placeholder="Ask about the site, sun, drainage, or plants…" style="flex:1;font:inherit;font-size:14px;padding:13px 18px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;outline:none;color:var(--color-text)">
                 <div onClick="{{ send }}" style="padding:13px 22px;border-radius:999px;background:var(--color-accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">{{ sendLabel }}</div>
                 <div onClick="{{ handoff }}" style="display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:13.5px;font-weight:600;color:var(--color-neutral-700);cursor:pointer;white-space:nowrap" style-hover="background:var(--color-neutral-200)">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>
@@ -601,7 +608,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
                 </div>
               </div>
               <div style="display:flex;gap:12px;align-items:center;margin-top:9px;max-width:760px">
-                <div style="flex:1;font-size:11.5px;line-height:1.5;color:var(--color-neutral-600)">Answers read the survey, the tree plan, the geotechnical report and your current layout. Nothing here moves anything on the plan. Changes are suggested, and you apply them yourself.</div>
+                <div style="flex:1;font-size:11.5px;line-height:1.5;color:var(--color-neutral-600)">Answers use the site data and active layout. Save suggested changes to your list on the right.</div>
                 <div onClick="{{ toggleBrief }}" style="flex:0 0 auto;font-size:11.5px;font-weight:600;color:var(--color-accent-700);cursor:pointer">{{ briefLabel }}</div>
               </div>
               <sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}">
@@ -628,7 +635,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
               </div>
             </sc-if>
             <sc-if value="{{ noTodos }}" hint-placeholder-val="{{ true }}">
-              <div style="font-size:12.5px;color:var(--color-neutral-600);line-height:1.5">Nothing yet. When an answer suggests a change, add it here and it stays until you have done it.</div>
+              <div style="font-size:12.5px;color:var(--color-neutral-600);line-height:1.5">Nothing saved yet. Add suggested changes here to track them.</div>
             </sc-if>
           </div>
         </div>
@@ -645,13 +652,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 
   <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ true }}">
     <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:20;background:rgba(46,43,37,.34);display:flex;align-items:center;justify-content:center">
-      <div onClick="{{ stop }}" style="width:640px;max-height:76%;background:var(--color-bg);border-radius:28px;box-shadow:var(--shadow-lg);padding:22px 24px;display:flex;flex-direction:column">
+      <div onClick="{{ stop }}" style="width:660px;max-width:94vw;max-height:78%;background:var(--color-bg);border-radius:28px;box-shadow:var(--shadow-lg);padding:22px 24px;display:flex;flex-direction:column">
         <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:4px">
           <div style="font-family:'Caprasimo';font-size:22px">Schemes</div>
           <div style="flex:1"></div>
           <div onClick="{{ newScheme }}" style="padding:9px 16px;border-radius:999px;background:var(--color-accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer">New from base plan</div>
         </div>
-        <div style="font-size:12.5px;color:var(--color-neutral-600);margin-bottom:14px">Every scheme saves itself as you work. Switching does not lose the one you were in.</div>
+        <div style="font-size:12.5px;color:var(--color-neutral-600);margin-bottom:14px">Schemes auto-save as you edit.</div>
         <div class="ls-scroll" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:8px">
           <sc-for list="{{ schemeList }}" as="s" hint-placeholder-count="3">
             <div onClick="{{ s.open }}" style="{{ s.style }}">
@@ -659,15 +666,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
                 <div style="font-size:14.5px;font-weight:600">{{ s.name }}</div>
                 <div style="font-size:12px;color:var(--color-neutral-600);margin-top:2px">{{ s.meta }}</div>
               </div>
-              <div onClick="{{ s.dup }}" style="padding:7px 13px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12px;font-weight:600;color:var(--color-neutral-700);cursor:pointer">Duplicate</div>
+              <div onClick="{{ s.rename }}" style="padding:7px 12px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12px;font-weight:600;color:var(--color-neutral-700);cursor:pointer">Rename</div>
+              <div onClick="{{ s.dup }}" style="padding:7px 12px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12px;font-weight:600;color:var(--color-neutral-700);cursor:pointer">Duplicate</div>
               <sc-if value="{{ s.canDelete }}" hint-placeholder-val="{{ true }}">
-                <div onClick="{{ s.del }}" style="padding:7px 13px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12px;font-weight:600;color:var(--color-accent-700);cursor:pointer">Delete</div>
+                <div onClick="{{ s.del }}" style="padding:7px 12px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12px;font-weight:600;color:var(--color-accent-700);cursor:pointer">Delete</div>
               </sc-if>
             </div>
           </sc-for>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--color-divider)">
-          <div style="flex:1;min-width:0;font-size:12px;color:var(--color-neutral-600);line-height:1.45"><b>{{ build }}</b> · Schemes are kept on this iPad only. Push them to a private gist to read them from anywhere, or back them up to a file to move them to another device.</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--color-divider);flex-wrap:wrap">
+          <div style="flex:1;min-width:180px;font-size:12px;color:var(--color-neutral-600);line-height:1.45"><b>{{ build }}</b> · Saved in this browser. Push to a private gist or back up to a file to sync devices.</div>
           <div onClick="{{ pushGist }}" style="padding:8px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12.5px;font-weight:600;color:var(--color-neutral-700);cursor:pointer;white-space:nowrap">{{ gistLabel }}</div>
           <div onClick="{{ backup }}" style="padding:8px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12.5px;font-weight:600;color:var(--color-neutral-700);cursor:pointer;white-space:nowrap">Back up</div>
           <div onClick="{{ restore }}" style="padding:8px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:#fff;font-size:12.5px;font-weight:600;color:var(--color-neutral-700);cursor:pointer;white-space:nowrap">Restore</div>
@@ -690,7 +698,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 const SITE={lat:-35.25622,lon:149.15585,tz:10,nb:346.9061};
 /* Shown on the Schemes sheet. Bump it with CACHE in sw.js, so what a device is
    actually running can be read off the device rather than guessed at. */
-const BUILD='v51';
+const BUILD='v52';
 /* the printed sheets are a separate file and need the block's bearing to point north */
 window.SITEBEARING=SITE.nb;
 const SNAP=0.05, BUDGET=10000;
@@ -876,7 +884,12 @@ class Component extends DCLogic {
     const s=this.state;
     if((e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')){
       e.preventDefault(); if(this.hist&&this.hist.length) this.commit(JSON.parse(this.hist.pop()),null); return; }
-    if(e.key==='Escape'){ if(s.armed) this.setState({armed:null}); else if(s.sel!=null) this.setState({sel:null},()=>this.draw()); return; }
+    if(e.key==='Escape'){
+      if(s.sheetOpen) this.setState({sheetOpen:false});
+      else if(s.layersOpen) this.setState({layersOpen:false});
+      else if(s.armed) this.setState({armed:null});
+      else if(s.sel!=null) this.setState({sel:null},()=>this.draw());
+      return; }
     if(s.screen!=='plan'||typeof s.sel!=='number') return;
     const it=s.items.find(i=>i.u===s.sel); if(!it) return;
     /* Locked is locked from the keyboard too, or the one key that deletes
@@ -892,24 +905,17 @@ class Component extends DCLogic {
     if(!this._nudging){ this.push(); this._nudging=true; }
     clearTimeout(this._nt2); this._nt2=setTimeout(()=>{this._nudging=false;},700);
     const r=Math.round, q=v=>r(v/SNAP)*SNAP;
-    this.commit(s.items.map(i=>i.u===s.sel?{...i,x:q(i.x+d[0]),y:q(i.y+d[1])}:i));
+    this.commit(s.items.map(i=>i.u===s.sel?(this.isRun(i)?{...i,pts:i.pts.map(p=>[q(p[0]+d[0]),q(p[1]+d[1])])}:{...i,x:q(i.x+d[0]),y:q(i.y+d[1])}):i));
   }
-  /* Shown inside a device frame while it is being designed; opened on the iPad
-     itself (from the home screen) it fills the screen and follows the device. */
+  /* Always fill the viewport on real desktop, laptop, iPad and phone screens. */
   measure(){
     const w=window.innerWidth, h=window.innerHeight;
     let standalone=false;
     try{ standalone=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches; }catch(e){}
-    const touch=(navigator.maxTouchPoints||0)>0;
-    /* A laptop is a real place to use this, not a place to preview it, so a
-       pointer-driven window of any size fills rather than sitting inside a
-       drawing of an iPad. The frame stays for the small preview the design
-       tool renders. */
-    let fine=false; try{ fine=window.matchMedia('(pointer:fine)').matches; }catch(e){}
-    const fill=standalone||(touch&&w<1440&&h<1240)||(!touch&&fine&&w>=1000);
+    const fill=standalone||w>=360;
     const orient=fill?(w>=h?'landscape':'portrait'):this.state.orient;
-    if(fill!==this.state.fill||orient!==this.state.orient){
-      this.setState({fill:fill,orient:orient},()=>{ if(this.state.ready){ this.view={...this.presetViews().all}; setTimeout(()=>{this.fit();this.draw();},30); } });
+    if(fill!==this.state.fill||orient!==this.state.orient||w!==this.state.vw){
+      this.setState({fill:fill,orient:orient,vw:w},()=>{ if(this.state.ready){ this.view={...this.presetViews().all}; setTimeout(()=>{this.fit();this.draw();},30); } });
     }
   }
   wait(){ if(window.DUFFY){ this.boot(); } else { setTimeout(()=>this.wait(),60); } }
@@ -1007,7 +1013,7 @@ class Component extends DCLogic {
   TY(x,y){ return this.rot()?46-x:this.fy(y); }
   presetViews(){ return this.rot()
     ? {all:{x:0,y:4.6,w:24,h:42.5},back:{x:0,y:23.5,w:24,h:23},front:{x:0,y:1.4,w:24,h:17}}
-    : {all:{x:-2,y:0.3,w:45,h:24.5},back:{x:-0.8,y:1.9,w:24,h:21.8},front:{x:24.5,y:1.9,w:20,h:21.8}}; }
+    : {all:{x:-2.2,y:-1.2,w:48.0,h:26.8},back:{x:-0.8,y:0.8,w:24,h:22.8},front:{x:24.5,y:0.8,w:21.5,h:22.8}}; }
   /* With no argument this is her working layout. With one of the named schemes
      from the data it is that one instead, same row shape, plus the two extra
      columns for ground made up behind an item, which a starting layout has to
@@ -1814,6 +1820,7 @@ class Component extends DCLogic {
       if(pts.size===2){ startGesture(); return; }
       if(pts.size>2) return;
       const m=toM(ev), s=this.state;
+      if(s.layersOpen) this.setState({layersOpen:false});
       if(s.armed){ this.push(); const it=this.mkPlant(s.armed,snap(m[0]),snap(m[1]),s.uid);
         if(it){ const items=s.items.concat([it]); this.setState({uid:s.uid+1,armed:ev.shiftKey?s.armed:null});
           this.commit(items,it.u); } return; }
@@ -2143,8 +2150,9 @@ class Component extends DCLogic {
         out.push({sev:lpc.zMaxCut>BUCAP/1000?'stop':'care',u:it.u,title:it.n+' · digs '+(lpc.zMaxCut*1000).toFixed(0)+' mm inside a protection zone',
           body:'Grading it cuts '+(lpc.zMaxCut*1000).toFixed(0)+' mm inside the protection zone of '+(z.length?'tree '+z.join(', '):'a retained tree')+'. The tree plan allows hand and hydro digging only there, in the approved scope, with an arborist present. No machine may cut this. Either the platform stops at the zone edge, or the cut inside it is agreed with the arborist before it is dug.'}); }
       if(lpc&&lpc.zMaxFill>BUCAP/1000+0.005){ const z=[...new Set([...ck.srz,...ck.tpz])];
+        const isLawn=it.n==='Dichondra lawn';
         out.push({sev:'stop',u:it.u,title:it.n+' · adds '+(lpc.zMaxFill*1000).toFixed(0)+' mm inside a protection zone',
-          body:'Grading it adds '+(lpc.zMaxFill*1000).toFixed(0)+' mm inside the protection zone of '+(z.length?'tree '+z.join(', '):'a retained tree')+'. The tree plan caps added material at '+BUCAP+' mm of coarse woodchip, hand placed. This is '+(lpc.zMaxFill*1000/BUCAP).toFixed(1)+' times that, and lawn needs soil rather than chip. Soil that deep over a root plate is what the cap exists to prevent.'}); }
+          body:'Grading it adds '+(lpc.zMaxFill*1000).toFixed(0)+' mm inside the protection zone of '+(z.length?'tree '+z.join(', '):'a retained tree')+'. The tree plan caps added material at '+BUCAP+' mm of coarse woodchip, hand placed. This is '+(lpc.zMaxFill*1000/BUCAP).toFixed(1)+' times that, and '+(isLawn?'lawn needs soil rather than chip, which restricts air to feeder roots.':'deep fill or paving over a root plate restricts air and water reaching feeder roots.')}); }
       if(it.t==='plant'&&it.tender) out.push({sev:'care',u:it.u,title:it.n,body:'Frost tender in Canberra. It will need a warm wall, a pot that can move, or replacing with something hardy.'});
       if(it.t==='plant'&&ck.out) out.push({sev:'care',u:it.u,title:it.n+' overhangs the boundary',body:'Its mature canopy crosses the line. Fine if you are happy to prune it, worth knowing before it is in the ground.'});
       const sk=this.soakCheck(it);
@@ -2256,7 +2264,7 @@ class Component extends DCLogic {
     if(w.held>0.05) out.push({sev:'note',title:'The shaping holds '+w.held.toFixed(1)+' m³ of rain',
       body:'Every trough, gravel path, mulched bed and mound on the plan adds up to '+Math.round(w.held*1000).toLocaleString()+' litres held where it falls, against the '+w.storm.toFixed(1)+' m³ the design storm puts on the whole block in five minutes, '+Math.round(w.share*100)+'% of it. That is first-flush storage into dry ground. Once the chip is wet only the troughs and the gravel are still taking water, and that part is '+Math.round(w.engShare*100)+'%. None of it replaces the piped system; it decides how much never reaches it.'});
     const q=this.quantities();
-    if(q.cost>BUDGET) out.push({sev:'care',title:'Over the ten thousand',body:'The layout as drawn is $'+Math.round(q.cost).toLocaleString()+', which is $'+Math.round(q.cost-BUDGET).toLocaleString()+' past the budget. Staging it is the answer, not cutting it.'});
+    if(q.cost>BUDGET) out.push({sev:'care',title:'Materials estimate over $10,000',body:'Estimated materials are $'+Math.round(q.cost).toLocaleString()+' ($'+Math.round(q.cost-BUDGET).toLocaleString()+' above $10,000). Use Stages to split the work over time.'});
     (this.state.todos||[]).forEach((t,i)=>out.push({sev:'note',title:'From a conversation',body:t}));
     const order={stop:0,care:1,note:2};
     return out.sort((a,b)=>order[a.sev]-order[b.sev]);
@@ -2271,22 +2279,22 @@ class Component extends DCLogic {
     'Orientation: Duffy Street is north-north-west, the reserve south-south-east. Local frame: +x runs from the reserve toward the street, +y west-south-west. x=0 is the rear (reserve) boundary.',
     'The block falls 2.08 m from the reserve to the street at about 1 in 19, so all water moves one way, toward the house then the street.',
     'Tree protection zones cover 52% of the open back garden (167 of 320 m2); only 154 m2 is free to re-grade, in a 4 m strip along the east-north-east boundary, a pocket at the west-south-west rear corner and a 4 m band next to the house.',
-    'Soil: 100 mm of loose silty sand over clayey sand and sandy clay, refusal at 1.0-1.1 m; free-draining sand where she gardens, reactive clay where the house sits. Class P site because of the trees; the 20-40 mm movement figure assumes the pear stays.',
+    'Soil: 100 mm of loose silty sand over clayey sand and sandy clay, refusal at 1.0-1.1 m; free-draining sand in the back garden, reactive clay under and beside the house. Class P site because of the trees; the 20-40 mm movement figure assumes the pear stays.',
     'The walking path behind the rear fence sits on a raised man-made bank that holds hillside water back. It protects the block most of the time but concentrates risk into a rarer, larger event. The overland flow corridor along the side boundary (y 0.5-3.0) must stay clear and continuous to the street; capacity 236 L/s.',
-    'Trees: 1 brittle gum (trunk 1.97 m from the rear boundary, structural root zone crosses it, so no channel can follow that boundary past it), 2 Manchurian pear (RETAIN, hand excavation approved), 3 liquidambar, 4 and 5 velvet ash street trees (public).',
-    'Sun hours [21 Dec, 21 Sep, 21 Jun]: rear pocket 7.0/6.7/4.0, east-north-east side strip 8.3/6.5/3.9, paved terrace 10.9/4.1/0.0, under trees 1 and 2 3.8/3.0/1.8, back garden average 5.8/4.3/2.2, front garden average 4.5/3.4/2.0, courtyard 5.7/2.9/0.1.',
-    'Trees 2, 3, 4 and 5 are deciduous and each has its own leaf window for this climate. Tree 2, ornamental pear: buds break 1 Sep, full canopy 1 Oct, thinning from 1 May, bare 5 Jun. Tree 3, ash window: 1 Oct, 5 Nov, 5 May, 10 Jun. Trees 4 and 5, street shade trees: 25 Sep, 25 Oct, 20 Apr, 25 May. Tree 1 is an evergreen gum. Full shade therefore runs about November to March, but April is still a full-canopy month and the pear is dense from early October. The front garden is shaded through the whole growing season and open from May to September, which is backwards for anything grown for a crop.',
-    'Drainage: DN150 spine at 1 in 19, capacity 45.2 L/s against 5.32 design flow; DN100 north line sleeved under the garage; corner swale is the only stretch of rear boundary outside the gum protection zone.',
+    'Trees: 1 brittle gum (trunk 1.97 m from the rear boundary, structural root zone crosses it, so no channel can follow that boundary past it), 2 Manchurian pear (RETAIN, hand excavation approved; 4.6 m nominal TPZ, 7.0 m canopy envelope), 3 liquidambar, 4 and 5 velvet ash street trees (public).',
+    'Sun hours [21 Dec, 21 Sep, 21 Jun]: rear pocket 10.8/8.7/5.3, east-north-east side strip 8.4/6.5/4.2, paved terrace 9.1/3.0/0.0, under pear canopy 2.4/3.6/4.7, woodland (trees 1 and 2) 7.3/5.7/4.7, back garden average 9.0/6.6/4.1, front garden average 5.1/7.7/6.2, courtyard 5.3/2.4/0.0.',
+    'Trees 2, 3, 4 and 5 are deciduous on Canberra schedules. Tree 2 (ornamental pear): buds break 1 Sep, full canopy 1 Oct, thinning 1 May, bare 5 Jun. Tree 3 (ash window): 1 Oct, 5 Nov, 5 May, 10 Jun. Trees 4 and 5 (street trees): 25 Sep, 25 Oct, 20 Apr, 25 May. Tree 1 is an evergreen gum. April is still full canopy and the pear is dense by early October.',
+    'Build works in place: slabs poured; Change Order 0004 installed the sandstone block retaining wall behind the rear addition, sumps, tree works, and courtyard channel drain. Crushed granite strip (~30 m2) and crushed granite driveway (~45 m2) remain outside CO 0004.',
+    'Drainage: DN150 spine at 1 in 19 (capacity 45.2 L/s vs 5.32 design flow); DN100 north line sleeved under the garage; corner swale is the only stretch of rear boundary outside the gum protection zone.',
     'Cut over 500 mm or fill over 400 mm near house walls (within 3.5 m) needs engineer review.',
-    'Inside a tree protection zone the plan permits building up where it forbids digging, but caps added material at 100 mm, hand placed, arborist supervising, and asks for coarse woodchip rather than soil, because soil over a root plate reduces the air reaching the roots. Anything deeper than 50 mm counts as excavation.',
-    'The block is inside the ACT mapped bushfire prone area. Bushfire construction compliance is already dealt with and the certifier is satisfied; do not reopen it. Landscape only: the ACT rule is three metres clearance to the reserve for a firepit.',
-    'Budget about $10,000 over 6-12 months, staged, her own labour, hand-dug. A contractor does the stormwater.',
-    'Decisions made: keep the pear; no pond (snakes); the area off the house is paved with an outdoor kitchen, not a deck; lawn beats vegetables (toddler); vegetables become planters on the paving; natives only from here; front garden gets mounds and two fruit trees only, quince and pomegranate; the courtyard maple is gone; the driveway takes the sunniest front ground so nothing goes there.',
-    'Water shaping: swales are level troughs on the contour with a mound on the downhill side, running across the block because the fall is 1 in 19 along it and 1 in 132 across it. Almost nothing here can be dug. Inside a protection zone the trough is formed by raising its shoulders in 100 mm of coarse woodchip, and only the rear pocket is clear enough for soil. Gravel paths are part of the same system: laid level on 150 mm of aggregate they hold about 50 litres a square metre. Anything that puts water into the ground stays 3 m clear of a wall.',
+    'During construction, TMP clauses cap added material inside a protection zone at 100 mm of coarse woodchip and treat digging over 50 mm as excavation. After Certificate of Occupancy, normal hand-planting and mulching fall under the ACT Urban Forest Act 2023.',
+    'The block is inside the ACT mapped bushfire prone area. Bushfire construction compliance is already settled. Landscape only: the ACT rule is three metres clearance to the reserve for a firepit.',
+    'Decisions made: keep the pear; no pond (snakes); paved terrace with outdoor kitchen; lawn area; natives focus; front garden mounds plus quince and pomegranate; dead courtyard maple already removed; courtyard pots are a practical preference.',
+    'Water shaping: swales are level troughs on the contour with a mound on the downhill side, running across the block. Inside a protection zone, build shoulders up in 100 mm coarse woodchip; only the rear pocket is clear for soil. Level gravel paths hold about 50 L/m2. Keep infiltration surfaces 3 m clear of house walls.',
     'NOTES ON THIS SCHEME: '+((this.state.notes||'').trim()||'none written.'),
     'CURRENT LAYOUT: '+items,
-    'CURRENT TOTAL: $'+Math.round(q.cost).toLocaleString()+' of $10,000. '+q.plants+' plants, '+q.pave.toFixed(0)+' m2 paving, '+q.soft.toFixed(0)+' m2 soft surface, '+q.mulch.toFixed(1)+' m3 mulch at 100 mm.',
-    'WATER HELD BY THE SHAPING AS DRAWN: '+w.held.toFixed(1)+' m3 into dry ground, of which '+w.eng.toFixed(1)+' m3 is troughs and gravel that keep working once the mulch is wet. The 5 minute 1 in 10 year storm puts '+w.storm.toFixed(1)+' m3 on the block, so '+Math.round(w.share*100)+'% of it never reaches a pipe.',
+    'CURRENT TOTAL: $'+Math.round(q.cost).toLocaleString()+' materials estimate. '+q.plants+' plants, '+q.pave.toFixed(0)+' m2 paving, '+q.soft.toFixed(0)+' m2 soft surface, '+q.mulch.toFixed(1)+' m3 mulch at 100 mm.',
+    'WATER HELD BY THE SHAPING AS DRAWN: '+w.held.toFixed(1)+' m3 into dry ground, of which '+w.eng.toFixed(1)+' m3 is troughs and gravel that keep working once the mulch is wet. The 5 minute 1 in 10 year storm puts '+w.storm.toFixed(1)+' m3 on the block, so '+Math.round(w.share*100)+'% is held on site.',
     'LIVE PROBLEM LIST: '+(iss.length?iss.map(i=>i.sev+': '+i.title+'. '+i.body).join(' | '):'nothing clashing.')].join('\n');
   }
   async ask(text){
@@ -2307,12 +2315,12 @@ class Component extends DCLogic {
   }
   fallback(t){
     const q=this.quantities(), s=t.toLowerCase();
-    if(s.includes('dig')) return 'Only 154 m² of the open back garden is outside a protection zone: a 4 m strip along the east-north-east boundary, a pocket at the west-south-west rear corner, and a 4 m band next to the house. Everything else needs the arborist, hand digging and no roots over 30 mm.';
+    if(s.includes('dig')) return 'Only 154 m² of the open back garden is outside a protection zone: a 4 m strip along the east-north-east boundary, a pocket at the west-south-west rear corner, and a 4 m band next to the house. Inside tree zones, keep heavier cuts to hand or hydro digging and avoid cutting roots over 30 mm.';
     if(s.includes('firepit')) return 'As drawn the firepit sits '+((this.state.items.find(i=>i.n==='Sunken firepit')||{x:3,w:0.85}).x-0.85).toFixed(1)+' m from the reserve boundary. The ACT rule is three metres. Moving it toward the street fixes it until you reach the gum\u2019s protection zone.';
-    if(s.includes('mulch')) return 'At 100 mm you need '+q.mulch.toFixed(1)+' m³ for the mulched beds as drawn. Coarse 25 mm chip, not fine or shredded, so it knits together on the slope.';
-    if(s.includes('cost')||s.includes('budget')||s.includes('stage')) return 'The layout as drawn is $'+Math.round(q.cost).toLocaleString()+' of the $10,000, materials only with your labour, and it excludes the stormwater contractor.';
-    if(s.includes('sun')) return 'Sunniest ground is the paved terrace in summer at 10.9 hours, dropping to nothing in midwinter. The east-north-east side strip is the most consistent: 8.3 hours in summer, 6.5 at the equinox, 3.9 in midwinter. Under trees 1 and 2 it is 3.8 hours even in summer. Trees 2 to 5 are deciduous on their own dates: full canopy from about November to March, April included, and bare through winter. The full table is on the Site screen, under Sun.';
-    return 'The site knowledge is here but the answering model is unavailable in this preview. The figures behind every screen are the same ones in the handbook: 807 m², a 2.08 m fall to the street, 52% of the open back garden inside protection zones, and $'+Math.round(q.cost).toLocaleString()+' spent of $10,000.';
+    if(s.includes('mulch')) return 'At 100 mm you need '+q.mulch.toFixed(1)+' m³ for the mulched beds as drawn. Use coarse 25 mm chip so it knits together on the slope.';
+    if(s.includes('cost')||s.includes('budget')||s.includes('stage')) return 'Estimated materials for this layout are $'+Math.round(q.cost).toLocaleString()+' (own labour, excluding stormwater contractor works).';
+    if(s.includes('sun')) return 'Sunniest ground all year is the rear pocket (10.8 h summer, 8.7 h equinox, 5.3 h winter). The east-north-east side strip gets 8.4 / 6.5 / 4.2 h, the paved terrace gets 9.1 / 3.0 / 0.0 h, under the pear is 2.4 / 3.6 / 4.7 h, and the courtyard gets 5.3 / 2.4 / 0.0 h. See Site > Sun for the full breakdown.';
+    return 'The answering model is unavailable in this preview. Key site facts: 807 m², 2.08 m fall to the street, 52% of the open back garden inside tree protection zones, and $'+Math.round(q.cost).toLocaleString()+' estimated materials.';
   }
   scrollChat(){ const el=this.chatEl; if(el) el.scrollTop=el.scrollHeight; }
   /* Hand the question to the Claude app on the iPad, carrying the site brief with
@@ -2336,35 +2344,58 @@ class Component extends DCLogic {
     if(!s.ready||!this.D){
       const blank={go:()=>{},style:'width:66px;padding:11px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--color-neutral-700)'};
       return {ready:false,screenTitle:'Landscape studio',screenSub:'Loading the survey…',schemeName:'·',savedLabel:'',
-        mock:true,page:'padding:34px;display:flex;flex-direction:column;align-items:center;gap:16px;background:#e6dcc9',
+        mock:false,page:'width:100vw;height:100vh;background:var(--color-bg);overflow:hidden',
         palHint:'',selKicker:'',selName:'',costLabel:'',issueSummary:'',rotateLabel:'',issueFilters:[],
         selVerdict:'',verdictStyle:'',barStyle:'height:100%;width:0%',hasSel:false,hasFloatSel:false,floatSelStyle:'',hasSun:false,midWrap:'flex:1;display:flex;flex-direction:column',
+        undoStyle:'padding:9px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:transparent;font-size:13px;font-weight:600;color:var(--color-neutral-700);opacity:.4;pointer-events:none',undoTip:'Nothing to undo',
+        hasQuery:false,clearQuery:()=>{},noPalMatches:false,resetPal:()=>{},clearArmed:()=>{},not3d:true,grow3d:[],
         notes:'',notesHint:'',onNotes:()=>{},pushGist:()=>{},gistLabel:'',build:'',canvasRef:el=>{this.canvas=el;},hudRef:()=>{},bloomRef:()=>{},earthRef:()=>{},waterRef:()=>{},isPlan:true,hud:'',sideCol:'flex:0 0 84px;background:var(--color-neutral-200);display:flex;flex-direction:column;align-items:center;padding:14px 0 12px;gap:4px',headRow:'flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:13px 20px 11px',isExpanded:false,notExpanded:true,expandLabel:'',toggleExpand:()=>{},palGroups:[],selRows:[],qtyRows:[],issueCount:'0',
-        navPlan:blank,navChecks:blank,navStages:blank,navAsk:blank,navInterior:blank,
-        isInterior:false,interiorRef:()=>{},is3d:false,showSunBar:false,canvasStyle:'flex:1;min-height:0;touch-action:none;cursor:crosshair',view3dRef:()=>{},
-        bezel:'position:relative;border-radius:34px;padding:13px;background:linear-gradient(160deg,#3a352c,#221f19);width:1366px;height:1024px',
-        screen:'width:1340px;height:998px;border-radius:23px;overflow:hidden;background:var(--color-bg);display:flex;flex-direction:column;position:relative',
-        planWrap:'flex:1;min-height:0;display:flex',palCol:'flex:0 0 202px;display:flex;flex-direction:column;min-height:0',
-        stageCol:'flex:1;min-width:0;display:flex;flex-direction:column;background:var(--color-neutral-100);position:relative',
-        inspCol:'flex:0 0 238px;padding:12px;display:flex;flex-direction:column;gap:11px',
+        navPlan:blank,navChecks:blank,navStages:blank,navAsk:blank,navSite:blank,navWorks:blank,navRisks:blank,
+        is3d:false,showSunBar:false,canvasStyle:'flex:1;min-height:0;touch-action:none;cursor:crosshair',view3dRef:()=>{},
+        bezel:'width:100%;height:100%;position:relative',
+        screen:'width:100%;height:100%;overflow:hidden;background:var(--color-bg);display:flex;flex-direction:column;position:relative',
+        planWrap:'flex:1;min-height:0;display:flex',palCol:'flex:0 0 232px;display:flex;flex-direction:column;min-height:0',
+        stageCol:'flex:1 0 58%;min-height:440px;display:flex;flex-direction:column;background:var(--color-neutral-100);position:relative',
+        inspCol:'flex:0 0 auto;padding:12px;display:flex;flex-wrap:wrap;gap:11px;align-items:flex-start',
         hasBuild:false,buildSteps:[],buildMats:[],buildNote:'',
         modes:[],presets:[],palTabs:[],filtChips:[],layerList:[],selSun:[],selActions:[],issueList:[],stages:[],sequence:[],chat:[],suggestions:[],todos:[],schemeList:[]};
     }
-    const D=this.D, q=this.quantities(), iss=this.issues(), stops=iss.filter(i=>i.sev==='stop').length;
-    const pill=(on,label,go)=>({label:label,go:go,style:'padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;'+(on?'background:var(--color-accent);color:#fff':'background:transparent;color:var(--color-neutral-700)')});
-    const chip=(on,label,go)=>({label:label,go:go,style:'padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid '+(on?'var(--color-accent)':'var(--color-neutral-300)')+';'+(on?'background:var(--color-accent-200);color:var(--color-accent-800)':'background:transparent;color:var(--color-neutral-700)')});
+    const D=this.D, q=this.quantities(), iss=this.issues(), stops=iss.filter(i=>i.sev==='stop').length, cares=iss.filter(i=>i.sev==='care').length, notesN=iss.filter(i=>i.sev==='note').length;
+    const pill=(on,label,go)=>({label:label,go:go,style:'padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;'+(on?'background:var(--color-accent);color:#fff':'background:transparent;color:var(--color-neutral-700)')});
+    const chip=(on,label,go)=>({label:label,go:go,style:'padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid '+(on?'var(--color-accent)':'var(--color-neutral-300)')+';'+(on?'background:var(--color-accent-200);color:var(--color-accent-800)':'background:transparent;color:var(--color-neutral-700)')});
 
-    const navItem=id=>({go:()=>this.setState({screen:id},()=>{if(id==='plan'){this.fit();this.draw();}}),
+    const navItem=id=>({go:()=>this.setState({screen:id,layersOpen:false},()=>{if(id==='plan'){this.fit();this.draw();}}),
       style:'position:relative;width:66px;padding:11px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;'+(s.screen===id?'background:#fff;color:var(--color-accent-700);box-shadow:var(--shadow-sm)':'color:var(--color-neutral-700)')});
 
-    const titles={plan:['The plan','Drag anything. Everything to the right recomputes from the survey, not from a guess.'],
-      issues:['Checks','What is wrong with the layout as it stands, worst first.'],
-      stages:['Stages','What gets built when, and what each stage costs.'],
-      ask:['Ask','Questions answered from the site data and your current layout.'],
-      site:['Site','The block itself: levels, soil, sun, water and the trees.'],
-      works:['Works','How the garden gets built, and the constraints that shape it.'],
-      risks:['Risks','What could go wrong here, and what stops each one.'],
-      interior:['Interior','The house as the architect modelled it: the plan, and a section cut through it.']};
+    const focusItem=u=>{
+      const it=s.items.find(x=>x.u===u);
+      if(it){
+        const c=this.centre(it);
+        this.view=this.rot()
+          ? {x:this.TX(c[0],c[1])-8,y:this.TY(c[0],c[1])-11,w:16,h:22}
+          : {x:c[0]-10,y:this.fy(c[1])-6.5,w:20,h:13};
+      }
+      this.setState({screen:'plan',mode:'plan',layersOpen:false,sel:u},()=>{this.fit();this.draw();});
+    };
+
+    const zoneTag=it=>{
+      const c=this.centre(it);
+      let z='back garden';
+      if(c[0]>27) z='front';
+      else if(c[0]>=15.5&&c[0]<=21.5&&c[1]>=13&&c[1]<=18) z='courtyard';
+      else if(c[0]<7) z='rear';
+      else if(c[1]<4.5) z='ENE side';
+      else if(c[1]>16.5) z='WSW side';
+      return z+' · '+Math.max(0,c[0]).toFixed(0)+' m';
+    };
+
+    const titles={plan:['Plan','Drag elements to update levels, sun, quantities and checks live.'],
+      issues:['Checks','Live conflicts and cautions for the active scheme, highest priority first.'],
+      stages:['Stages','Work grouped by stage, with estimated materials per stage.'],
+      ask:['Ask','Questions answered from the site data and your active layout.'],
+      site:['Site','Levels, soil, sun, water and protected trees.'],
+      works:['Works','Earthworks, levels, drainage, planting and courtyard notes.'],
+      risks:['Risks','Ten site risks and how each is managed.']};
 
     /* Site, Works and Risks are the handbook: reference the plan cannot compute.
        Each group keeps its own open section, so switching away and back returns
@@ -2394,13 +2425,13 @@ class Component extends DCLogic {
     const expanded=!!s.expand&&s.screen==='plan';
     const sel=s.items.find(i=>i.u===s.sel);
     const treeSel=typeof s.sel==='string'&&s.sel.indexOf('tree')===0?D.TREES.find(t=>t.id==s.sel.slice(4)):null;
-    let selKicker='Nothing selected', selName='Tap something on the plan', selRows=[], selSun=[], selVerdict='', vcol='', selActions=[];
+    let selKicker='Nothing selected', selName='Click an element or tree on the plan', selRows=[], selSun=[], selVerdict='', vcol='', selActions=[];
     if(treeSel){
       selKicker='Protected tree '+treeSel.id; selName=treeSel.cn;
       selRows=[{k:'Species',v:treeSel.sp},{k:'Status',v:treeSel.st},{k:'Height',v:treeSel.h+' m'},{k:'Canopy',v:treeSel.w+' m'},
         {k:'Protection zone',v:treeSel.ctrl.toFixed(1)+' m radius'},{k:'Root zone',v:treeSel.srz+' m radius'}];
-      selVerdict=treeSel.id===2?'Retained. The Class P classification and the movement figure assume it stays, and hand excavation around it is approved.':
-        (treeSel.id===1?'Its trunk is 1.97 m from the rear boundary and its root zone crosses it, so no channel can follow that boundary past it.':'Regulated. Work inside the protection zone needs the arborist named on the plan.');
+      selVerdict=treeSel.id===2?'Retained. The Class P classification and movement figure assume it stays; hand excavation around it is approved.':
+        (treeSel.id===1?'Trunk sits 1.97 m from the rear boundary and its structural root zone crosses the fence, so keep excavation clear here.':'Regulated tree. Avoid heavy excavation or root cutting over 30 mm inside the protection zone.');
       vcol='var(--color-accent-2-800);background:var(--color-accent-2-100)';
     } else if(sel){
       const c=this.centre(sel), ck=this.checks(sel);
@@ -2422,15 +2453,10 @@ class Component extends DCLogic {
       selSun=[{h:hrs[0].toFixed(1)+' h',label:'21 Dec',col:'var(--color-accent-700)'},{h:hrs[1].toFixed(1)+' h',label:'21 Sep',col:'var(--color-accent-700)'},{h:hrs[2].toFixed(1)+' h',label:'21 Jun',col:'var(--color-neutral-700)'}];
       selVerdict=ck.msg;
       vcol=ck.lvl==='r'?'#7a1f18;background:#f8e0dc':(ck.lvl==='a'?'var(--color-accent-800);background:var(--color-accent-100)':'var(--color-accent-2-800);background:var(--color-accent-2-100)');
-      /* One definition, drawn both in the inspector and on the floating bar over
-         the plan. Delete carries the accent so it is not fired by accident. */
       const act=(label,go,danger)=>({label:label,go:go,
         style:'padding:7px 13px;border-radius:999px;border:1.5px solid '+(danger?'var(--color-accent-300)':'var(--color-neutral-300)')
           +';font-size:12.5px;font-weight:600;cursor:pointer;background:#fff;white-space:nowrap;color:'
           +(danger?'var(--color-accent-700)':'var(--color-neutral-700)')});
-      /* One switch, and while it is on it is the only thing offered. Half the
-         value of a lock is that the destructive actions are not sitting next to
-         it waiting to be tapped instead. */
       const lockAct=act(sel.lk?'Unlock':'Lock',()=>{ this.push();
         this.commit(s.items.map(i=>i.u===sel.u?{...i,lk:sel.lk?0:1}:i),sel.u); });
       if(sel.lk){ selActions=[lockAct]; }
@@ -2439,10 +2465,6 @@ class Component extends DCLogic {
         act('Copy',()=>{this.push();const n=JSON.parse(JSON.stringify(sel));n.u=s.uid;n.x+=1;n.y-=1;
           if(n.pts) n.pts=n.pts.map(q=>[q[0]+1,q[1]-1]);
           this.setState({uid:s.uid+1});this.commit(s.items.concat([n]),n.u);})];
-      /* Straight is where a run starts, because that is what you can place with
-         one drag. Curve it seeds three points down its long axis, ends and a
-         middle, and from then on it is handles. Straighten drops back to the
-         box that contains it, so nothing is one-way. */
       if(sel.t!=='plant'&&sel.shape!=='circ'){
         if(!this.isRun(sel)) selActions.push(act('Curve it',()=>{ this.push();
           const c=this.centre(sel), a=(sel.rot||0)*Math.PI/180, L=Math.max(sel.w,sel.h)/2;
@@ -2463,9 +2485,6 @@ class Component extends DCLogic {
       selActions.push(act('Delete',()=>{this.push();this.commit(s.items.filter(i=>i.u!==sel.u),null);},true));
       }
     }
-    /* Cut and fill are computed; this one has to be told, so it is the only thing in the
-       inspector you set rather than read. Hard elements only, a plant does not raise the
-       ground behind it. */
     let hasBuild=false, buildSteps=[], buildMats=[], buildNote='';
     if(sel&&sel.t!=='plant'){
       hasBuild=true;
@@ -2478,7 +2497,7 @@ class Component extends DCLogic {
       buildSteps=BUSTEPS.map(mm=>bchip(cur===mm,mm?mm+' mm':'None',()=>setBu(mm,mat)));
       buildMats=[['chip','Coarse woodchip'],['soil','Soil']].map(p=>bchip(mat===p[0],p[1],()=>setBu(cur,p[0])));
       const bc=this.buildCheck(sel);
-      buildNote=bc?bc.msg:'Ground left where it is. Set a depth if you are making the level up behind this rather than standing it on grade.';
+      buildNote=bc?bc.msg:'Ground stays at existing grade. Set a depth if raising material behind this element.';
     }
 
     const palGroups=[];
@@ -2497,19 +2516,21 @@ class Component extends DCLogic {
           return {name:DISP(p.n),meta:p.w+' m'+(p.tender?' · frost':''),
             dot:'flex:0 0 auto;width:'+d+'px;height:'+d+'px;border-radius:999px;background:'+(PLANTCOL[p.g]||'#8fa073')+';border:1.5px solid #56633f',
             style:'display:flex;gap:9px;align-items:center;padding:7px 8px;border-radius:14px;cursor:pointer;min-height:38px;'+(on?'background:var(--color-accent-200);box-shadow:inset 0 0 0 1.5px var(--color-accent)':''),
-            go:()=>this.setState({armed:on?null:p.n})};})});
+            go:()=>{ const next=on?null:p.n; const sw=next&&s.mode==='3d';
+              this.setState({armed:next,mode:sw?'plan':s.mode,layersOpen:false},()=>{ if(sw){this.fit(true);this.draw();} }); }};})});
       }
     } else {
       let list=D.LIB.map(l=>l[0]);
       if(s.q) list=list.filter(n=>n.toLowerCase().indexOf(s.q.toLowerCase())>=0);
-      palGroups.push({label:'Hard elements · '+list.length,items:list.map(n=>{
+      if(list.length) palGroups.push({label:'Hard elements · '+list.length,items:list.map(n=>{
         const l=this.LIBM[n], c=HARDCOL[n]||['#dcd3c4','#82796a'];
         return {name:n,meta:l[6]==='m2'?'$'+l[5]+'/m²':(l[6]==='lin'?'$'+l[5]+'/m':'$'+l[5]),
           dot:'flex:0 0 auto;width:18px;height:18px;border-radius:'+(l[1]==='circ'?'999px':'6px')+';background:'+c[0]+';border:1.5px solid '+c[1],
           style:'display:flex;gap:9px;align-items:center;padding:8px;border-radius:14px;cursor:pointer;min-height:40px',
           go:()=>{ this.push(); const cx=this.view.x+this.view.w/2, cy=this.YTOP-(this.view.y+this.view.h/2);
             const it=this.mk(n,Math.round((cx-l[3]/2)/SNAP)*SNAP,Math.round((cy-(l[1]==='circ'?0:l[4]/2))/SNAP)*SNAP,l[3],l[4],0,s.uid);
-            this.setState({uid:s.uid+1,armed:null}); this.commit(s.items.concat([it]),it.u); }};})});
+            const sw=s.mode==='3d';
+            this.setState({uid:s.uid+1,armed:null,mode:sw?'plan':s.mode,layersOpen:false},()=>{ if(sw) this.fit(true); this.commit(s.items.concat([it]),it.u); }); }};})});
     }
 
     const layerDefs=[['contour','Contours'],['grid','1 m grid'],['bld','Buildings'],['canopy','Canopies'],['tpz','Protection zones'],['srz','Root zones'],['drain','Water'],['labels','Labels']];
@@ -2522,28 +2543,32 @@ class Component extends DCLogic {
     const sp=this.sunpos(s.doy,s.hour);
 
     const issueList=iss.filter(i=>s.issueFilter==='all'||i.sev===s.issueFilter).map(i=>({
-      title:i.title+(i.u!=null&&s.items.find(x=>x.u===i.u)?' · '+(s.items.find(x=>x.u===i.u).x).toFixed(0)+' m from the reserve':''),body:i.body,sevLabel:i.sev==='stop'?'Stop':(i.sev==='care'?'Care':'Note'),hasShow:i.u!=null,
+      title:i.title+(i.u!=null&&s.items.find(x=>x.u===i.u)?' · '+zoneTag(s.items.find(x=>x.u===i.u)):''),body:i.body,sevLabel:i.sev==='stop'?'Stop':(i.sev==='care'?'Care':'Note'),hasShow:i.u!=null,
       chip:'flex:0 0 auto;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;'+
         (i.sev==='stop'?'background:#f8e0dc;color:#7a1f18':(i.sev==='care'?'background:var(--color-accent-200);color:var(--color-accent-800)':'background:var(--color-neutral-200);color:var(--color-neutral-700)')),
-      show:()=>{ this.view={x:Math.max(-3,(s.items.find(x=>x.u===i.u)||{x:10}).x-9),y:2,w:20,h:13};
-        this.setState({screen:'plan',sel:i.u},()=>{this.fit();this.draw();}); }}));
+      show:()=>focusItem(i.u)}));
 
+    const itemCost=i=>{
+      const base=i.unit==='m2'?this.area(i)*i.cost:(i.unit==='lin'?this.linLen(i)*i.cost:i.cost);
+      const bu=this.buildup(i);
+      return base+(bu?bu.vol*BURATE:0);
+    };
+    const totCost=Math.max(1,q.cost);
     const stages=[1,2,3].map(n=>{
       const list=s.items.filter(i=>(i.st||3)===n);
-      /* linLen, not max(w,h): a bent run's length is the curve, and reading w
-         off one gives 0.3 m of stormwater line and a swale that costs nothing. */
-      const cost=list.reduce((a,i)=>a+(i.unit==='m2'?this.area(i)*i.cost:(i.unit==='lin'?this.linLen(i)*i.cost:i.cost)),0);
+      const cost=list.reduce((a,i)=>a+itemCost(i),0);
       return {when:STAGEDEF[n].when,title:STAGEDEF[n].title,why:STAGEDEF[n].why,
         cost:'$'+Math.round(cost).toLocaleString(),count:list.length+' items',
-        bar:'height:100%;width:'+Math.min(100,cost/BUDGET*100*2.2)+'%;background:'+(n===1?'var(--color-accent)':(n===2?'var(--color-accent-2-500)':'var(--color-neutral-500)')),
-        items:list.map(i=>({name:i.n,cost:'$'+Math.round(i.unit==='m2'?this.area(i)*i.cost:(i.unit==='lin'?this.linLen(i)*i.cost:i.cost)).toLocaleString(),
+        bar:'height:100%;width:'+Math.min(100,cost/totCost*100)+'%;background:'+(n===1?'var(--color-accent)':(n===2?'var(--color-accent-2-500)':'var(--color-neutral-500)')),
+        items:list.map(i=>({name:i.n,loc:zoneTag(i),cost:'$'+Math.round(itemCost(i)).toLocaleString(),
           dot:'flex:0 0 12px;height:12px;border-radius:'+(i.shape==='circ'?'999px':'4px')+';background:'+i.fill+';border:1.5px solid '+i.stroke,
+          go:()=>focusItem(i.u),
           move:()=>{ this.push(); const items=s.items.map(x=>x.u===i.u?{...x,st:(x.st||3)%3+1}:x); this.commit(items); }}))};
     });
-    const sequence=[{n:'1',text:'Shape the corner swale, build the bund, then mulch. Let a full wet season pass before planting around them, so the shaping can be corrected while it is still easy.'},
-      {n:'2',text:'The stormwater contractor lays the two lines and the garage sleeve before any paving goes over them.'},
-      {n:'3',text:'The seat wall on the paving\u2019s uphill edge goes in before the raised lawn behind it, because the wall retains it.'},
-      {n:'4',text:'Plants last. Nothing goes in the ground until you have watched where the shade actually falls for a season.'}];
+    const sequence=[{n:'1',text:'Confirm CO 0004 sandstone retaining wall, sumps, and courtyard channel drain outlets; shape the rear corner swale and spread 100 mm coarse mulch.'},
+      {n:'2',text:'Finish compacted crushed granite around the extension and confirm stormwater line connections before paving goes over them.'},
+      {n:'3',text:'Build the retaining edge on the paving uphill side before filling and levelling the raised lawn behind it.'},
+      {n:'4',text:'Plant once shaping has settled and you have seen seasonal sun and drainage in practice.'}];
 
     const chat=s.chat.map((m,idx)=>({text:m.text,change:m.change||'',
       addLabel:(s.todos||[]).indexOf(m.change)>=0?'On your list':'Add to list',
@@ -2554,30 +2579,29 @@ class Component extends DCLogic {
 
     const schemeList=s.schemes.map(sc=>({name:sc.name,canDelete:s.schemes.length>1,
       meta:sc.id===s.schemeId?'Open now · $'+Math.round(q.cost).toLocaleString()+' · '+s.items.length+' elements':'Saved scheme',
-      style:'display:flex;gap:13px;align-items:center;padding:11px;border-radius:20px;cursor:pointer;background:'+(sc.id===s.schemeId?'var(--color-accent-100)':'var(--color-neutral-100)')+';box-shadow:'+(sc.id===s.schemeId?'inset 0 0 0 1.5px var(--color-accent)':'none'),
+      style:'display:flex;gap:10px;align-items:center;padding:11px;border-radius:20px;cursor:pointer;background:'+(sc.id===s.schemeId?'var(--color-accent-100)':'var(--color-neutral-100)')+';box-shadow:'+(sc.id===s.schemeId?'inset 0 0 0 1.5px var(--color-accent)':'none'),
       open:()=>this.switchScheme(sc.id),
+      rename:ev=>{ if(ev&&ev.stopPropagation)ev.stopPropagation(); this.renameScheme(sc.id); },
       dup:ev=>{ if(ev&&ev.stopPropagation)ev.stopPropagation(); this.dupScheme(sc.id); },
       del:ev=>{ if(ev&&ev.stopPropagation)ev.stopPropagation(); this.delScheme(sc.id); }}));
+
+    const canUndo=!!(this.hist&&this.hist.length);
+    const palW=(s.vw&&s.vw<1040)?194:232;
 
     return {
       ready:true,
       screenTitle:refSec?refSec.title:titles[s.screen][0], screenSub:refSec?refSec.sub:titles[s.screen][1],
       navPlan:navItem('plan'), navChecks:navItem('issues'), navStages:navItem('stages'), navAsk:navItem('ask'),
       navSite:navItem('site'), navWorks:navItem('works'), navRisks:navItem('risks'),
-      navInterior:navItem('interior'),
       printSet:()=>this.printSet(),
       clearSel:()=>this.setState({sel:null},()=>this.draw()),
+      clearArmed:()=>this.setState({armed:null}),
+      hasQuery:!!s.q, clearQuery:()=>this.setState({q:''}),
+      noPalMatches:palGroups.length===0,
+      resetPal:()=>this.setState({q:'',filt:{must:false,edible:false,local:false,hardy:false}}),
+      undoStyle:'padding:9px 15px;border-radius:999px;border:1.5px solid var(--color-neutral-300);background:transparent;font-size:13px;font-weight:600;color:var(--color-neutral-700);'+(canUndo?'cursor:pointer':'opacity:.4;pointer-events:none'),
+      undoTip:canUndo?'Undo ('+this.hist.length+' steps)':'Nothing to undo',
       isRef:!!refSec, hasRefTabs:refSecs.length>1, refBlocks:refBlocks,
-      isInterior:s.screen==='interior',
-      interiorRef:el=>{ if(!el||!window.PRINTSHEET) return;
-        try{ el.innerHTML=window.PRINTSHEET.interiorView(this);
-          /* The cut steps in half metres. Held on the component like the iso
-             turn, so moving it is not an edit and nothing is saved. */
-          el.querySelectorAll('[data-int-cut]').forEach(b=>{ b.onclick=()=>{
-            const step=parseFloat(b.getAttribute('data-int-cut'))||0;
-            const now=this.state.intCut==null?12.5:this.state.intCut;
-            this.setState({intCut:Math.round((now+step)*2)/2}); }; });
-        }catch(e){ el.textContent=''; } },
       earthRef:el=>{ if(!el||!window.PRINTSHEET) return;
         try{ el.innerHTML=window.PRINTSHEET.earthView(this);
           const btn=el.querySelector('[data-earth-print]');
@@ -2592,8 +2616,6 @@ class Component extends DCLogic {
         try{ el.innerHTML=window.PRINTSHEET.gridView(this); }catch(e){ el.textContent=''; } },
       isoRef:el=>{ if(!el||!window.PRINTSHEET) return;
         try{ el.innerHTML=window.PRINTSHEET.isoView(this);
-          /* The view turns in quarter steps. Held on the component rather than
-             in the layout, so turning it is not an edit and nothing is saved. */
           el.querySelectorAll('[data-iso-turn]').forEach(b=>{ b.onclick=()=>
             this.setState({isoTurn:+b.getAttribute('data-iso-turn')&3}); });
         }catch(e){ el.textContent=''; } },
@@ -2602,18 +2624,18 @@ class Component extends DCLogic {
       bloomRef:el=>{ if(!el||!window.PRINTSHEET) return;
         try{ const c=window.PRINTSHEET.bloomChart(this);
           el.innerHTML=c.empty
-            ? '<div style="padding:18px 0;color:var(--color-neutral-600);font-size:14px">Nothing flowering on the plan yet. Add plants and this fills in.</div>'
+            ? '<div style="padding:18px 0;color:var(--color-neutral-600);font-size:14px">No flowering plants placed yet.</div>'
             : c.svg.replace('<svg ','<svg style="width:100%;height:auto;display:block" ')
-              +(c.foliage.length?'<div style="font-size:12.5px;color:var(--color-neutral-600);margin-top:8px">Grown for foliage, so not charted: '+c.foliage.join(', ')+'.</div>':'');
+              +(c.foliage.length?'<div style="font-size:12.5px;color:var(--color-neutral-600);margin-top:8px">Foliage plants (not charted): '+c.foliage.join(', ')+'.</div>':'');
         }catch(e){ el.textContent=''; } },
       refTabs:refSecs.map(x=>pill(refSec&&x.id===refSec.id,x.nav,
         ()=>this.setState({refSec:Object.assign({},this.state.refSec,{[refGroup]:x.id})}))),
       stopBadge:stops?String(stops):'', isPlan:s.screen==='plan', isIssues:s.screen==='issues', isStages:s.screen==='stages', isAsk:s.screen==='ask',
       schemeName:(s.schemes.find(x=>x.id===s.schemeId)||{name:'Working scheme'}).name,
-      savedLabel:s.savedAt?'Saved '+new Date(s.savedAt).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}):'Saving as you work',
-      openSchemes:()=>this.setState({sheetOpen:true}), closeSheet:()=>this.setState({sheetOpen:false}),
+      savedLabel:s.savedAt?'Saved '+new Date(s.savedAt).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}):'Auto-saving',
+      openSchemes:()=>this.setState({sheetOpen:true,layersOpen:false}), closeSheet:()=>this.setState({sheetOpen:false}),
       stop:ev=>{if(ev&&ev.stopPropagation)ev.stopPropagation();}, sheetOpen:s.sheetOpen, schemeList:schemeList,
-      notes:s.notes||'', notesHint:'What this scheme is for, what you changed, what to decide next.',
+      notes:s.notes||'', notesHint:'Notes for this scheme, changes made, or open decisions.',
       onNotes:ev=>{ const v=ev&&ev.target?ev.target.value:''; this.setState({notes:v},()=>{ clearTimeout(this._nt); this._nt=setTimeout(()=>this.persist(),600); }); },
       build:BUILD, pushGist:()=>this.pushGist(), gistLabel:(this.gistCfg().id?'Push to gist':'Set up gist'),
       newScheme:()=>this.newScheme(),
@@ -2622,23 +2644,26 @@ class Component extends DCLogic {
       hudRef:el=>{ this.hudEl=el; },
       canvasRef:el=>{ this.canvas=el; if(el){ this.bindCanvas(); if(!el._first){el._first=true; setTimeout(()=>{this.fit();this.draw();},0);} } },
       chatRef:el=>{ this.chatEl=el; },
-      hud:s.hud, modes:[pill(s.mode==='plan','Plan',()=>this.setState({mode:'plan'},()=>{this.fit(true);this.draw();})),
-        pill(s.mode==='sun','Sun',()=>this.setState({mode:'sun'},()=>{this.fit(true);this.draw();})),
-        pill(s.mode==='grow','Growth',()=>this.setState({mode:'grow'},()=>{this.fit(true);this.draw();})),
-        pill(s.mode==='3d','3D',()=>this.setState({mode:'3d'}))],
-      isSun:s.mode==='sun', is3d:s.mode==='3d', showSunBar:s.mode==='sun'||s.mode==='3d', isGrow:s.mode==='grow',
+      hud:s.mode==='3d'?'':s.hud,
+      modes:[pill(s.mode==='plan','Plan',()=>this.setState({mode:'plan',layersOpen:false},()=>{this.fit(true);this.draw();})),
+        pill(s.mode==='sun','Sun',()=>this.setState({mode:'sun',layersOpen:false},()=>{this.fit(true);this.draw();})),
+        pill(s.mode==='grow','Growth',()=>this.setState({mode:'grow',layersOpen:false},()=>{this.fit(true);this.draw();})),
+        pill(s.mode==='3d','3D',()=>this.setState({mode:'3d',layersOpen:false,armed:null}))],
+      isSun:s.mode==='sun', is3d:s.mode==='3d', not3d:s.mode!=='3d', showSunBar:s.mode==='sun'||s.mode==='3d', isGrow:s.mode==='grow',
+      grow3d:[[0,'Now'],[6,'6 yr'],[12,'12 yr']].map(([yr,lb])=>chip(s.years===yr,lb,()=>this.setState({years:yr}))),
       canvasStyle:'flex:1;min-height:0;touch-action:none;cursor:crosshair'+(s.mode==='3d'?';display:none':''),
       view3dRef:el=>{ if(el&&window.DUFFY_VIEW3D) window.DUFFY_VIEW3D.mount(el,this); },
       dayLabel:dstr(s.doy)+' · sun '+sp.alt.toFixed(0)+'° up, bearing '+sp.az.toFixed(0)+'°',
       timeLabel:tstr(s.hour)+' AEST ('+tstr(s.hour+1)+' in daylight saving)',
       doy:s.doy, hour:s.hour, years:s.years, yearLabel:s.years===0?'Just planted':'Year '+s.years,
-      growNote:s.years===0?'Circles are the size the plants go in at. Drag the slider to see what they become.':'Circles are mature spread reached on this timeline: groundcovers by year 3, shrubs by 6, trees by 12. Overlap here is crowding later.',
+      growNote:s.years===0?'Circles show planting size. Drag the slider to preview mature spread.':'Spread by age: groundcovers mature by year 3, shrubs by 6, trees by 12.',
       onDay:ev=>this.setState({doy:+ev.target.value},()=>this.draw()),
       onHour:ev=>this.setState({hour:+ev.target.value},()=>this.draw()),
       onYears:ev=>this.setState({years:+ev.target.value},()=>this.draw()),
       seasons:[pill(s.doy===355,'Summer',()=>this.setState({doy:355},()=>this.draw())),pill(s.doy===264,'Equinox',()=>this.setState({doy:264},()=>this.draw())),pill(s.doy===172,'Winter',()=>this.setState({doy:172},()=>this.draw()))],
-      toggleLayers:()=>this.setState({layersOpen:!s.layersOpen}), layersOpen:s.layersOpen, layerList:layerList,
-      zoomIn:()=>this.zoom(1/1.35), zoomOut:()=>this.zoom(1.35),
+      toggleLayers:()=>this.setState({layersOpen:!s.layersOpen}), layersOpen:s.layersOpen&&s.mode!=='3d', layerList:layerList,
+      zoomIn:()=>{ if(s.mode==='3d'&&window.DUFFY_VIEW3D) window.DUFFY_VIEW3D.zoom(0.8); else this.zoom(1/1.35); },
+      zoomOut:()=>{ if(s.mode==='3d'&&window.DUFFY_VIEW3D) window.DUFFY_VIEW3D.zoom(1.25); else this.zoom(1.35); },
       presets:[['all','Block'],['back','Back'],['front','Front']].map(([k,label])=>pill(false,label,()=>{
         this.view={...this.presetViews()[k]}; this.fit(); this.draw(); })),
       rotate:()=>{ const o=s.orient==='landscape'?'portrait':'landscape';
@@ -2653,18 +2678,15 @@ class Component extends DCLogic {
       screen:'overflow:hidden;background:var(--color-bg);display:flex;flex-direction:column;position:relative;'+
         (s.fill?'width:100%;height:100%':'border-radius:23px;'+(s.orient==='landscape'?'width:1340px;height:998px':'width:998px;height:1340px')),
       planWrap:'flex:1;min-height:0;display:flex',
-      /* Focus mode: once the palette has done its job, the plan is the only
-         thing worth the screen. The sidebar, the header, the palette and the
-         inspector all step out; the canvas controls stay, so there is a way back. */
-      sideCol:'flex:0 0 84px;background:var(--color-neutral-200);border-right:1px solid var(--color-divider);display:flex;flex-direction:column;align-items:center;padding:14px 0 12px;gap:4px'+(expanded?';display:none':''),
-      headRow:'flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:13px 20px 11px;border-bottom:1px solid var(--color-divider)'+(expanded?';display:none':''),
+      sideCol:'flex:0 0 80px;background:var(--color-neutral-200);border-right:1px solid var(--color-divider);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px'+(expanded?';display:none':''),
+      headRow:'flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--color-divider);flex-wrap:wrap'+(expanded?';display:none':''),
       isExpanded:expanded, notExpanded:!expanded,
-      expandLabel:expanded?'Back to the full screen':'Expand the plan',
+      expandLabel:expanded?'Exit full screen':'Expand view',
       toggleExpand:()=>this.setState({expand:!expanded},()=>{ this.fit(true); this.draw(); if(window.DUFFY_VIEW3D) window.DUFFY_VIEW3D.resize(); setTimeout(()=>{this.fit(true);this.draw();if(window.DUFFY_VIEW3D)window.DUFFY_VIEW3D.resize();},60); }),
-      palCol:'flex:0 0 202px;width:202px;min-width:0;border-right:1px solid var(--color-divider);display:flex;flex-direction:column;min-height:0'+(expanded?';display:none':''),
-      midWrap:'flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;overflow:auto',
-      stageCol:'flex:1 1 auto;min-height:420px;display:flex;flex-direction:column;background:var(--color-neutral-100);position:relative',
-      inspCol:'flex:0 0 auto;'+(s.orient==='landscape'?'height:268px':'height:322px')+';border-top:1px solid var(--color-divider);padding:12px;display:flex;flex-wrap:wrap;gap:11px;align-content:flex-start'+(expanded?';display:none':''),
+      palCol:'flex:0 0 '+palW+'px;width:'+palW+'px;min-width:0;border-right:1px solid var(--color-divider);display:flex;flex-direction:column;min-height:0'+(expanded?';display:none':''),
+      midWrap:'flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;overflow-y:auto;overflow-x:hidden',
+      stageCol:'flex:1 0 58%;min-height:430px;display:flex;flex-direction:column;background:var(--color-neutral-100);position:relative',
+      inspCol:'flex:0 0 auto;width:100%;min-width:0;border-top:1px solid var(--color-divider);padding:12px;display:flex;flex-wrap:wrap;gap:11px;align-items:flex-start'+(expanded?';display:none':''),
       palTabs:[pill(s.palTab==='plants','Plants',()=>this.setState({palTab:'plants',q:''})),pill(s.palTab==='hard','Elements',()=>this.setState({palTab:'hard',q:''}))],
       isPlants:s.palTab==='plants', q:s.q, onQuery:ev=>this.setState({q:ev.target.value}),
       searchHint:s.palTab==='plants'?'Search '+D.PLANTS.length+' plants':'Search elements',
@@ -2673,7 +2695,7 @@ class Component extends DCLogic {
         chip(s.filt.local,'Local',()=>this.setState({filt:{...s.filt,local:!s.filt.local}})),
         chip(s.filt.hardy,'Frost hardy',()=>this.setState({filt:{...s.filt,hardy:!s.filt.hardy}}))],
       palGroups:palGroups, armedName:s.armed||'',
-      palHint:s.palTab==='plants'?'Tap a plant, then tap the plan. Circles are mature spread, so overlap means crowding.':'Tap an element to drop it in the middle of the view, then drag it where it goes.',
+      palHint:s.palTab==='plants'?'Click a plant, then click the plan to place it. Hold Shift to place several.':'Click an element to drop it in the centre of the view, then drag it into position.',
       selKicker:selKicker, selName:selName, selRows:selRows, selSun:selSun, hasSun:selSun.length>0, hasSel:!!sel, hasFloatSel:!!sel&&s.mode!=='3d',
       floatSelStyle:'position:absolute;left:50%;transform:translateX(-50%);bottom:'+((s.mode==='sun'||s.mode==='grow')?86:16)+'px;z-index:4;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:var(--shadow-md)',
       selVerdict:selVerdict, selActions:selActions,
@@ -2688,9 +2710,10 @@ class Component extends DCLogic {
         .concat([{k:'Plants',v:String(q.plants)}]),
       issueCount:String(iss.length), issueSummary:stops?stops+(stops===1?' hard clash':' hard clashes')+' and '+(iss.length-stops)+' to watch':(iss.length?'Nothing hard, '+iss.length+' to watch':'Nothing clashing'),
       goIssues:()=>this.setState({screen:'issues'}), goStages:()=>this.setState({screen:'stages'}),
-      issueFilters:[pill(s.issueFilter==='all','Everything',()=>this.setState({issueFilter:'all'})),
-        pill(s.issueFilter==='stop','Stop',()=>this.setState({issueFilter:'stop'})),
-        pill(s.issueFilter==='care','Care',()=>this.setState({issueFilter:'care'}))],
+      issueFilters:[pill(s.issueFilter==='all','All ('+iss.length+')',()=>this.setState({issueFilter:'all'})),
+        pill(s.issueFilter==='stop','Stop ('+stops+')',()=>this.setState({issueFilter:'stop'})),
+        pill(s.issueFilter==='care','Care ('+cares+')',()=>this.setState({issueFilter:'care'})),
+        pill(s.issueFilter==='note','Note ('+notesN+')',()=>this.setState({issueFilter:'note'}))],
       issueList:issueList, noIssues:issueList.length===0,
       stages:stages, sequence:sequence,
       chat:chat, askQ:s.askQ, onAsk:ev=>this.setState({askQ:ev.target.value}),
@@ -2716,6 +2739,17 @@ class Component extends DCLogic {
     this.persist();
     this.setState({schemes:this.state.schemes.concat([{id:id,name:'Scheme '+(this.state.schemes.length+1),created:Date.now()}]),
       schemeId:id,items:b.items,uid:b.uid,notes:'',sel:null,sheetOpen:false},()=>{this.draw();this.persist();}); }
+  renameScheme(id){
+    const cur=this.state.schemes.find(x=>x.id===id); if(!cur) return;
+    const next=window.prompt('Scheme name:',cur.name);
+    if(!next||!next.trim()||next.trim()===cur.name) return;
+    const name=next.trim();
+    const schemes=this.state.schemes.map(x=>x.id===id?{...x,name:name}:x);
+    try{ const all=JSON.parse(localStorage.getItem(this.key())||'{}');
+      if(all.schemes&&all.schemes[id]) all.schemes[id].name=name;
+      all.index=schemes; localStorage.setItem(this.key(),JSON.stringify(all)); }catch(e){}
+    this.setState({schemes:schemes},()=>this.persist());
+  }
   dupScheme(id){ const src=this.state.schemeId===id?this.state.items:(()=>{try{return (JSON.parse(localStorage.getItem(this.key())||'{}').schemes||{})[id].items;}catch(e){return this.state.items;}})();
     const nid='s'+Date.now(), name=(this.state.schemes.find(x=>x.id===id)||{name:'Scheme'}).name+' copy';
     this.persist();

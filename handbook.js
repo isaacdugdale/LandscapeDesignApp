@@ -187,7 +187,7 @@ window.HANDBOOK = [
   "blocks": [
    [
     "p",
-    "A plan gives the levels. A section gives one line through them. Neither shows the shape of the ground, which is what gets argued about on site."
+    "A 3D view of the block before and after earthworks, built from the active scheme."
    ],
    [
     "iso",
@@ -195,31 +195,26 @@ window.HANDBOOK = [
    ],
    [
     "p",
-    "It draws the working layout, so it answers for the scheme open now. Move a terrace and it redraws. Turn left and turn right walk the view round the block a quarter at a time, and the line under the drawing says where you are standing."
+    "Move or resize a terrace on the plan and this diagram redraws. Use the buttons below to rotate around the block in quarter turns."
    ],
    [
     "note",
-    "Height is stretched four times. The block falls 1.99 m over 40 m on the surveyor’s surface, and at true scale that is a flat sheet of paper. Lengths in plan are true."
+    "Vertical height is stretched 4x so the 1.99 m fall over 40 m is easy to read. Horizontal distances are to scale."
    ],
    [
     "ul",
     [
-     "The left half is the surveyed ground with the house as it stands, exact where the levels were taken and interpolated between them.",
-     "The right half is the same ground shaped, with the rear addition, the link and the kitchen addition built. Those three are new work on the demolition plan.",
-     "Both stand at the finished floor, 611.65 m. The survey measured that on the existing floor and the architect keeps it.",
-     "Muted ground is where the survey does not reach, mostly along the reserve boundary. The older fitted surface answers there.",
-     "A surface with a datum finishes level. Paving takes the finished floor, 611.65 m, so a sliding door opens onto it with no step. The lawn takes one block course above that, 400 mm.",
-     "Everything else finishes on its own string line, and ground under nothing stays as the surveyor found it.",
-     "Each surface is drawn at its own level rather than sampled off the grid, so paving set level with the floor meets it instead of missing it by the width of a cell."
+     "Left half: surveyed ground with the existing house.",
+     "Right half: shaped ground with the rear addition, link, and kitchen addition.",
+     "Finished floor level is 611.65 m AHD across the existing house and additions.",
+     "Muted areas along the rear boundary fall outside the survey triangulation and use the fitted surface.",
+     "Paving sets level with finished floor (611.65 m) for a flush door threshold; the lawn sits one 400 mm block course higher.",
+     "Other graded surfaces follow their own string line, and untouched ground remains at surveyed grade."
     ]
    ],
    [
     "p",
-    "Works, Levels is the sheet to hand a builder. It carries the chainages and the string line, and this does not."
-   ],
-   [
-    "note",
-    "Nothing here is setting-out."
+    "Use Works > Levels for builder string-line levels. This diagram is for visual reference, not set-out."
    ]
   ]
  },
@@ -295,15 +290,15 @@ window.HANDBOOK = [
    ],
    [
     "note",
-    "Three sampled days cannot show a deciduous garden. 21 December and 21 June fall in the middle of the leafy and the bare halves of the year. The September equinox lands while three of the four canopies are still coming on. What the columns miss is April, May and October, which is where the difference between these trees actually lives. So read the windows below alongside the table, and scrub the day slider on the Sun view for anything in between."
+    "The three sample dates miss the shoulder months (April, May, October), when the deciduous trees leaf out and drop on different dates. Read the leaf windows below alongside the table, or drag the date slider in Sun or 3D mode."
    ],
    [
     "h",
-    "When each canopy is actually there"
+    "Canopy leaf windows"
    ],
    [
     "p",
-    "Trees 2, 3, 4 and 5 are all deciduous, and not on the same dates. Tree 2 is an ornamental pear, which in this climate breaks bud in the last week of August and holds its leaves until well into May. Tree 3 runs on the ash window, a month behind it at both ends. Trees 4 and 5 are the street shade trees, earliest to drop and last to fill out. The dates are horticultural for Canberra rather than surveyed. The model ramps between them rather than switching, because a tree leafing out shades progressively over a few weeks."
+    "Trees 2, 3, 4 and 5 are deciduous on different Canberra schedules. Tree 2 (ornamental pear) breaks bud in late August and holds leaves into May; tree 3 runs about a month later; trees 4 and 5 (street trees) drop earliest and leaf out last. Shade ramps gradually between bud break and full canopy."
    ],
    [
     "tbl",
@@ -354,7 +349,7 @@ window.HANDBOOK = [
    ],
    [
     "p",
-    "Read as shade cast, meaning how much light the canopy stops, that gives the year below. The gum sits at a flat 45% because it is evergreen and open-crowned."
+    "Estimated canopy shade by month (percentage of direct light blocked). The evergreen brittle gum stays at 45% year round."
    ],
    [
     "tbl",
@@ -423,7 +418,7 @@ window.HANDBOOK = [
    ],
    [
     "note",
-    "Full shade runs from about November to March, which is the rule of thumb to plant by. It is wrong at both ends, and in opposite directions. April is a full-canopy month here, because autumn colour and leaf drop are a May event in Canberra rather than a March one. So anything counting on autumn sun gets it in May, not before. And the pear is a month early in spring. It is dense from the start of October, over the whole of the ground where the back garden’s spring growth happens."
+    "Watch the shoulder months when planting: autumn leaf drop in Canberra happens in May rather than March (so April is still shaded), while the ornamental pear is already dense by early October."
    ],
    [
     "h",
@@ -529,7 +524,7 @@ window.HANDBOOK = [
    ],
    [
     "p",
-    "Against a corner swale carrying 294 litres a second, those are trivial. In everyday rain the drainage is heavily over-provisioned, which is no bad thing."
+    "These flows are small compared to the 294 L/s corner swale capacity, leaving a wide margin for ordinary rain."
    ],
    [
     "note",
@@ -706,11 +701,11 @@ window.HANDBOOK = [
   "group": "works",
   "nav": "Earthworks",
   "title": "Earthworks and levels",
-  "sub": "What can be dug, what cannot, and to what depth",
+  "sub": "Cut, fill, volumes, and digging limits for the active scheme",
   "blocks": [
    [
     "p",
-    "This is the first thing the garden needs from anyone with a machine. It is built from whatever is on the plan right now. The same two sheets print from the button at the bottom. Hand those over and keep the rest of the set."
+    "Cut-and-fill summary and volumes for the active scheme. Use the button at the bottom to print these two sheets for earthworks contractors."
    ],
    [
     "earth",
@@ -718,11 +713,11 @@ window.HANDBOOK = [
    ],
    [
     "h",
-    "Setting out the levels"
+    "Levels grid"
    ],
    [
     "p",
-    "A grid over the whole block, two metres a square, with the level each square is now and the level it finishes at. Two sheets: the levels on their own, then the same numbers marked where a tree plan or the site classification has something to say. Set out from the survey plan, not from this."
+    "A 2 m grid showing existing and finished levels across the block. Sheet 1 shows levels only; sheet 2 overlays tree protection and footing limits. Set out from the survey plan, not this grid."
    ],
    [
     "levelgrid",
@@ -735,15 +730,15 @@ window.HANDBOOK = [
   "group": "works",
   "nav": "Levels",
   "title": "Levels",
-  "sub": "What the ground finishes at, and what the machine takes to get there",
+  "sub": "Finished string-line levels for each graded surface",
   "blocks": [
    [
     "p",
-    "This is the sheet to hand a builder who asks for the levels. Earthworks says what may be dug; this says what each surface finishes at, as one string line with a level at each end."
+    "Finished string-line levels and grades for each shaped surface in the active scheme."
    ],
    [
     "note",
-    "Most of the block carries no set-out level. That is the answer rather than a gap. Inside a tree protection zone the finished surface is the existing surface. Hand or hydro digging only, in the approved scope, and 100 mm of coarse woodchip at most. Those rows print as found."
+    "Most of the block has no set-out level because tree protection zones stay at existing grade (hand or hydro digging only, up to 100 mm coarse woodchip). Those rows print as found."
    ],
    [
     "levels",
@@ -872,11 +867,11 @@ window.HANDBOOK = [
    ],
    [
     "h",
-    "What never reaches a pipe"
+    "On-site infiltration"
    ],
    [
     "p",
-    "The pipes are sized for the storm. Most rain is not the storm. The second half of the water design is what happens to ordinary rain. On this block that should soak into the ground it falls on, rather than being collected and taken to the kerb. Four surfaces do that work: the troughs on the contour, the gravel paths, the mulch blanket and the mounds. They are drawn on the plan like anything else, so the figures below are for the layout as it stands and move when it does."
+    "Pipes handle heavy storms; for ordinary rain, contour troughs, gravel paths, coarse mulch, and mounds let water soak in on site. The table below updates with the active layout."
    ],
    [
     "water",
@@ -884,7 +879,7 @@ window.HANDBOOK = [
    ],
    [
     "note",
-    "Two things this does not change. Roof water stays positively connected to the piped system, every downpipe, with nothing discharging at ground level. A roof concentrates too much volume into too small a patch of soil for infiltration to be sensible near a footing. And the overland flow path along the side boundary stays clear and continuous to the street. The case it exists for is the reserve bank letting go, which is far past anything a swale holds."
+    "Keep every roof downpipe positively piped to stormwater (roof volumes are too concentrated to soak near footings) and keep the east-north-east overland flow path clear to the street."
    ]
   ]
  },
@@ -893,27 +888,27 @@ window.HANDBOOK = [
   "group": "works",
   "nav": "Earth shaping",
   "title": "Earth shaping",
-  "sub": "Getting water into the ground, and past the house",
+  "sub": "Diverting heavy uphill runoff and soaking in ordinary rain",
   "blocks": [
    [
     "p",
-    "Two jobs, and they pull in opposite directions. Water arriving off the reserve has to be got past the addition without pooling against it, which is the boundary work below. Rain falling on the garden itself should go into the ground where it lands, rather than run the length of the block. That is the contour work: the swales and mounds, and the paths that double as both."
+    "Earth shaping does two jobs: diverting heavy uphill runoff past the rear addition, and slowing ordinary rain so it soaks into the sandy garden via contour swales, mounds, and level gravel paths."
    ],
    [
     "h",
-    "Swales and mounds, and why none of them are trenches"
+    "Swales and mounds above grade"
    ],
    [
     "p",
-    "A swale is a level trough on the contour, with the spoil laid along its downhill side as a mound. Water spreads along it instead of running down the slope, sits, and soaks in. The mound is dry, aerated, raised ground to plant into. On a block that is sand over a dense layer, that is the only way to give a shrub good drainage without cutting anything. The pair is the whole technique. It is a good fit here: 1 in 19 of fall, erodible sand, and a fall line that runs straight at the house."
+    "A swale is a level trough on the contour with spoil mounded on its downhill side. Water spreads and soaks in while the mound gives shrubs aerated, well-drained roots above the denser subsoil."
    ],
    [
     "note",
-    "On this block a swale is not dug. Tree protection zones cover 52% of the open back garden and nearly all of the front. Clause 6.6.3 is explicit that paths and beds inside a zone are built above existing grade, with no excavation and no compaction. So the trough is formed by raising its two shoulders in coarse woodchip, rather than by taking a shovel to the middle. The section that matters is the difference between the invert and the mound crest, not the depth below natural ground. Where a line falls clear of every zone, and the plan says so item by item, it can be cut instead. The corner swale below is the one that is."
+    "Inside tree protection zones (52% of the open back garden and most of the front), build troughs above existing grade by raising shoulders in 100 mm of coarse woodchip rather than digging. Outside zones, swales can be cut into the ground (such as the rear corner swale)."
    ],
    [
     "p",
-    "The contours run across the block, not down it, because the fall is 1 in 19 along the block and 1 in 132 across it. Every trough and mound therefore runs the short way, side boundary toward side boundary. The Checks screen tests each one and says how much it falls end to end. More than 100 mm of that, falling more along its length than across its width, and it is a drain pointed downhill rather than a store. Set them out with a water level on the day. The levels here are the surveyor’s own surface: exact where they measured, and interpolated in flat planes between points that can be metres apart. That gives you the shape, not a height to build to."
+    "Contours run across the block (1 in 19 fall down the block, 1 in 132 across), so troughs and mounds run side to side. Check each line with a water level on site: more than 100 mm fall end to end turns a swale into a drain."
    ],
    [
     "kv",
@@ -928,69 +923,57 @@ window.HANDBOOK = [
      ],
      [
       "Inside a protection zone",
-      "100 mm of added material maximum, coarse woodchip, hand placed, arborist supervising"
+      "100 mm of added material maximum, coarse woodchip, hand placed"
      ],
      [
       "Clear of every zone",
-      "soil, up to the project’s 400 mm fill limit. Only the rear pocket qualifies"
+      "soil, up to 400 mm fill near walls (rear pocket is clear of zones)"
      ],
      [
       "Off any wall",
-      "3 m minimum for anything that concentrates water into the ground"
+      "3 m minimum for anything concentrating water into the ground"
      ],
      [
       "Ends",
-      "a level spill at the low end, rock at the inlet, and never into the overland flow corridor"
+      "level spill at the low end, rock at the inlet, clear of the overland flow corridor"
      ]
     ]
    ],
    [
     "p",
-    "Six lines are drawn. Two run through the back woodland either side of the gravel path. One is on the sunny east-north-east mound, one in the rear pocket, and two across the front garden. All but the rear pocket sit inside a protection zone, so all but the rear pocket are 100 mm of chip. The rear pocket mound is the only one that gets soil, and the only one carrying a small tree."
+    "Six lines are drawn: two in the back woodland beside the gravel path, one on the sunny east-north-east mound, one in the rear pocket, and two across the front garden. Only the rear pocket sits clear of tree zones and can use soil."
    ],
    [
     "h",
-    "The gravel paths are part of the drainage"
+    "Gravel paths as infiltration"
    ],
    [
     "p",
-    "A gravel path laid level on the contour holds about 50 litres a square metre in the voids under your feet. The base is 150 mm of clean 20 mm aggregate over coarse chip, and it lets that water go slowly into the sand beneath. It is the cheapest storage on the block, because you were going to build the path anyway. It is also why the paths run across the slope rather than down it. A path down the fall line is a channel with a gravel bed, which is the opposite of what is wanted."
+    "A level gravel path over 150 mm of clean 20 mm aggregate holds about 50 L/m² in its voids and drains slowly into the sand. Run gravel paths across the slope rather than down it so they hold water instead of channelling it."
    ],
    [
     "note",
-    "Which is also why the back path now stops 3 m short of the addition. As drawn it ran to within 1.2 m of the addition’s uphill corner. That is the exact wall risk 1 is about, above a subsoil drain put there to keep water out of that ground. A path holding water in its base is the one thing that must not go there. So it ends at the last contour, and the mulch blanket carries the surface across the rest. Every infiltrating surface on the plan is checked against that 3 m, and the Checks screen stops anything inside it."
+    "Keep gravel infiltration paths at least 3 m clear of the rear addition walls and footings. Use a firm surface or mulch blanket closer to the house; the Checks screen flags any infiltrating surface within 3 m."
    ],
    [
     "h",
-    "The bike route, and why it is not a gravel path"
+    "The bike route"
    ],
    [
     "p",
-    "Bikes live at the back of the garage and go out the back gate, which sits on the rear fence just east of the gum. That is one run of about 26 m: west along the back of the garage, down the side of the addition, then across to the gate. It is the one path on the block that has to be firm, continuous and rideable. It is also the one path that must not hold water. For half its length it runs within a metre of the addition’s uphill wall, which is the wall risk 1 is about. So it is a firm surface shedding to the swale beside it, not gravel over a soakage base. The Checks screen treats the two differently for that reason."
+    "The 26 m bike route runs from the back of the garage, past the addition, to the rear gate east of the gum. Because half of it sits close to the addition's uphill wall, build it as a firm surface (compacted crushed granite) shedding away from the house rather than a soakage gravel path."
    ],
    [
     "note",
-    "The gate cannot go where it looks most natural. The gum’s trunk stands 1.97 m from the rear boundary and its structural root zone has a radius of 2.8 m. So the fence directly behind the tree is inside the circle where nothing may be excavated by any method, including a post hole. Set out this far east, the nearest post is 3.0 m from the trunk. That is outside the structural root zone and still inside the protection zone. So the holes are hand or hydro dug with the arborist present, and the gate goes on the approved scope. Check it is not the low point of the fenceline before it is hung, or it becomes the place concentrated flow enters the block."
+    "The rear gate sits east of the brittle gum so its nearest post stays 3.0 m from the trunk, outside the 2.8 m structural root zone. Hand or hydro dig post holes and confirm the gate threshold is not a low point along the fence."
    ],
    [
     "h",
-    "Keeping reserve water off the addition"
+    "Rear corner swale"
    ],
    [
     "p",
-    "Three further pieces do that, and they are not interchangeable."
-   ],
-   [
-    "h",
-    "The corner swale: the only part that can be dug"
-   ],
-   [
-    "p",
-    "The rear boundary falls 133 mm from the southern corner toward the west-south-west corner, about 1 in 164. So water running along the reserve path tends to arrive at that western corner by itself. That corner is also the only stretch of the rear boundary far enough from the gum to sit outside its protection zone. So it is the only part you can excavate."
-   ],
-   [
-    "p",
-    "The gum’s trunk stands only 1.97 m from the rear boundary. Its structural root zone is the inner circle, where nothing may be excavated even by hand. It has a radius of 2.8 m, so it crosses the boundary by 830 mm. A channel following that boundary would pass within about 1.2 m of the trunk. That is why the swale is confined to the corner."
+    "The rear boundary falls 133 mm toward the west-south-west corner (about 1 in 164), where reserve runoff collects. This 4 m corner is also clear of the brittle gum's 6.5 m protection zone (the gum trunk is 1.97 m from the fence with a 2.8 m structural root zone), making it the only stretch of the rear fence that can be excavated."
    ],
    [
     "kv",
@@ -1129,15 +1112,15 @@ window.HANDBOOK = [
    ],
    [
     "h",
-    "What goes on the mounds"
+    "Planting on mounds"
    ],
    [
     "p",
-    "A mound gives one thing no other part of this block can: sharp drainage and aerated root run, above the dense layer, without cutting anything. That suits the whole banksia-hakea-grevillea half of the native palette, which fails in wet feet and does not much mind poor soil. So each mound carries one large shrub or small tree at its crown. Low things around its shoulders, and the wet-tolerant species at its toe, where the trough spills."
+    "Mounds give sharp drainage and aerated roots above the denser subsoil without excavation, which suits banksias, hakeas, and grevilleas. Put one large shrub or small tree on the crown, low groundcovers on the shoulders, and wet-tolerant sedges at the downhill toe."
    ],
    [
     "p",
-    "What decides the species is summer sun, and in the front garden that is the awkward part. The deciduous canopies are densest from October to April. So a front mound in the open reads as a sunny position on the day you plant it in winter. Then it is in shade for the whole growing season. The hours below are the mound centres as drawn, on 21 December."
+    "Check summer sun before planting front mounds. Deciduous canopies are bare in winter when you plant, then dense from October to April. The hours below are for mound centres on 21 December."
    ],
    [
     "tbl",
@@ -1292,11 +1275,11 @@ window.HANDBOOK = [
    ],
    [
     "p",
-    "This is where the mounds do most of their work, because they are the only way to get sharp drainage into a garden nobody is allowed to dig. Four round mounds and one berm, each 100 mm of coarse woodchip over the existing surface. Two of them have room for a trough on the uphill side. That is not much of a hill, but it is enough. 100 mm of chip crown over sand drains far better than the flat ground beside it. That difference is what a hakea or a dodonaea needs to survive here."
+    "Four round mounds and one berm built from 100 mm of coarse woodchip create well-drained planting spots over the existing surface without digging into tree roots."
    ],
    [
     "note",
-    "The front garden’s seasons run backwards. Its canopies are deciduous, so the shade is densest from October to April and lifts from May to September. Dense exactly through the growing season, open exactly when there is least sun to be had. Everything structural in the front is therefore chosen for summer shade and winter exposure. That is a real palette rather than a compromise: dodonaea, bursaria, indigofera, olearia and correa all evolved under a eucalypt canopy and behave this way round. What does not work is anything grown for a crop, unless it stands in a gap."
+    "Because the front trees are deciduous, shade is densest from October to April and lifts from May to September. Choose structural plants that handle summer shade and winter exposure (dodonaea, bursaria, indigofera, olearia, correa), and keep fruit trees in canopy gaps."
    ],
    [
     "note",
@@ -1558,7 +1541,7 @@ window.HANDBOOK = [
    ],
    [
     "p",
-    "What you would notice. Nothing, for years. Then settlement cracking along the wall nearest the trench, or a soft spot above it."
+    "What you would notice. Settlement cracking along the nearest wall or a soft spot over the trench, often years later."
    ],
    [
     "p",
